@@ -1,0 +1,13 @@
+[workspace]
+members = [
+    "bgustscraper",
+    "bgustcrawler",
+    "bgustserver", "bgustengineer", "bgusttrainer", "bgustui",
+    "bgustflow", "bgustsimulator",
+]
+exclude = [
+    "bgustdown",
+    "bgustreadimg",
+]
+resolver = "2"
+
