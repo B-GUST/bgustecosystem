@@ -1,4 +1,4 @@
-# BGUST Forge (`bgustforge-t`) 🚀
+# BGUST Forge (`bgustforge`) 🚀
 
 `bgustforge` es el microservicio de **API Gateway, Enrutador Multitenant y Orquestador de Contenedores** del ecosistema local de IA `bgustecosystem`. 
 
@@ -76,11 +76,11 @@ Simula un diario de transacciones (WAL) escribiendo eventos críticos de orquest
 
 ### Construcción manual
 ```bash
-cargo build -p bgustforge-t
+cargo build -p bgustforge
 ```
 
 ### Ejecutar con el monitor del ecosistema
-Desde la raíz del proyecto, ejecuta el script principal para arrancar todos los demonios (incluyendo `bgustforge-t`):
+Desde la raíz del proyecto, ejecuta el script principal para arrancar todos los demonios (incluyendo `bgustforge`):
 ```bash
 ./forge-monitor.sh
 ```
