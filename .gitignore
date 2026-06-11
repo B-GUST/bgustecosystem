@@ -15,6 +15,7 @@
 /bgustsimulator/
 /bgusttrainer/
 /bgustui/
+/bgustforge/
 
 # Directorios de uso local exclusivo
 /.GCC/
