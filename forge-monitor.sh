@@ -69,7 +69,7 @@ build_workspace() {
     if [ ! -f "target/debug/bgustscraper" ] || [ ! -f "target/debug/bgustcrawler" ] || \
        [ ! -f "target/debug/bgustengineer" ] || [ ! -f "target/debug/bgusttrainer" ] || \
        [ ! -f "target/debug/bgustflow" ] || [ ! -f "target/debug/bgustsimulator" ] || \
-       [ ! -f "target/debug/bgustserver" ] || [ ! -f "target/debug/bgustforge-t" ]; then
+       [ ! -f "target/debug/bgustserver" ] || [ ! -f "target/debug/bgustforge" ]; then
         echo -e "${YELLOW}[!] Faltan binarios compilados en el workspace. Compilando en modo Debug...${NC}"
         cargo build --workspace
         if [ $? -ne 0 ]; then
@@ -127,11 +127,11 @@ start_daemons() {
     echo "$PID_SERVER" >> "$PID_FILE"
     echo -e "${GREEN}[✔] bgustserver API Gateway iniciado (PID: $PID_SERVER)${NC}"
 
-    # 6. bgustforge-t
-    nohup ./target/debug/bgustforge-t > "$LOG_DIR/bgustforge.log" 2>&1 &
+    # 6. bgustforge
+    nohup ./target/debug/bgustforge > "$LOG_DIR/bgustforge.log" 2>&1 &
     PID_FORGE=$!
     echo "$PID_FORGE" >> "$PID_FILE"
-    echo -e "${GREEN}[✔] bgustforge-t Orchestrator/Gateway iniciado (PID: $PID_FORGE)${NC}"
+    echo -e "${GREEN}[✔] bgustforge Orchestrator/Gateway iniciado (PID: $PID_FORGE)${NC}"
     
     echo -e "${YELLOW}[!] Todos los demonios se están ejecutando. Logs guardados en la carpeta '$LOG_DIR/'.${NC}"
 }
@@ -205,9 +205,9 @@ check_status() {
         # Check forge
         read -r pid_f < <(tail -n +6 "$PID_FILE" | head -n 1)
         if [ -n "$pid_f" ] && kill -0 "$pid_f" &>/dev/null; then
-            echo -e "${GREEN}● bgustforge-t (PID: $pid_f) -> RUNNING${NC}"
+            echo -e "${GREEN}● bgustforge (PID: $pid_f) -> RUNNING${NC}"
         else
-            echo -e "${RED}○ bgustforge-t (PID: $pid_f) -> STOPPED${NC}"
+            echo -e "${RED}○ bgustforge (PID: $pid_f) -> STOPPED${NC}"
         fi
     else
         echo -e "${YELLOW}No hay demonios locales iniciados por este monitor.${NC}"
