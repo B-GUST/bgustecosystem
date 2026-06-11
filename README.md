@@ -1,85 +1,61 @@
-# bgustscraper 🚀
+# bgustforge 🚀
 
-**Ingesta Robusta, Legal y Semántica para Ecosistemas de NLP.**
+**Forja de Ingesta, Entrenamiento y Despliegue de Agentes e Inferencia de IA**
 
-`bgustscraper` es una herramienta de scraping avanzada diseñada para alimentar canales de datos RAG (Retrieval-Augmented Generation) de forma ética y eficiente. A diferencia de los scrapers tradicionales, integra un núcleo de IA local para validar el cumplimiento legal y el análisis semántico de los sitios web antes de proceder con la extracción de documentos.
+`bgustforge` es un ecosistema de grado industrial diseñado como una "forja" modular para el ciclo de vida completo de Inteligencia Artificial local. Abarca desde la ingesta de datos a gran escala y procesos ETL semánticos, hasta el entrenamiento/ajuste fino de modelos y el servicio de inferencia mediante APIs o agentes autónomos complejos.
 
-## 🌟 Visión
+Desarrollado bajo una **arquitectura descentralizada de microservicios independientes**, cada módulo del ecosistema está desacoplado y diseñado para operar de forma autónoma. El diseño permite a los desarrolladores consumir piezas selectas del sistema (por ejemplo, utilizar únicamente el motor de scraping, el orquestador de grafos, o el servidor de inferencia) o desplegar el ecosistema unificado para obtener un flujo de IA cerrado de extremo a extremo.
 
-La visión de `bgustscraper` es cerrar la brecha entre la recopilación de datos a gran escala y la responsabilidad legal. En un mundo donde el contenido web está cada vez más protegido, nuestro motor utiliza modelos de lenguaje pequeños (SLMs) para "leer" y "entender" los términos de servicio, asegurando que cada descarga sea permitida y atribuida correctamente.
+---
 
-## 🏗️ Arquitectura
+## 🏗️ Arquitectura del Ecosistema
 
-El proyecto está construido bajo una arquitectura híbrida Multi-Motor de alto rendimiento:
+El ecosistema se subdivide en una serie de microservicios especializados, distribuidos y optimizados para el rendimiento en hardware local:
 
--   **Core (Rust):** Gestión de concurrencia, orquestación de tareas y motor de inferencia local utilizando `Burn`.
--   **Motor 1: Stealth Worker (Playwright/Node.js):** Navegación dinámica con evasión activa (`navigator` spoofing) para evitar bloqueos y procesar sitios dinámicos.
--   **Motor 2: TLS Bypass (Cloudscraper):** Respaldo automático a nivel de red para superar "Firewalls" y retos de Cloudflare.
--   **Motor 3: Deep Scan:** Búsqueda activa e interacción automática con botones dinámicos de descarga.
--   **Markdown Converter:** Limpieza del HTML usando `turndown` para entregar resultados semánticos listos para ingesta de LLMs (estilo Firecrawl).
--   **NLP Core (Local):** Basado en `SmolLM2-135M`, encargado de la toma de decisiones sobre legalidad y relevancia semántica.
-
-### Estructura del Repositorio
-
--   `src/`: Código fuente principal en Rust.
-    -   `main.rs`: Orquestador de la CLI y flujo de trabajo.
-    -   `legal.rs`: Módulo de cumplimiento con integración de IA local.
-    -   `worker.rs`: Puente hacia el proceso Playwright.
-    -   `extractor.rs`: Lógica de detección y filtrado de documentos.
-    -   `search.rs`: Integración con DuckDuckGo para resolución de semillas.
--   `worker/`: Microservicio en Node.js para navegación con Playwright.
--   `models/`: Almacenamiento local para pesos y tokenizers del NLP Core.
--   `downloads/`: Directorio predeterminado para los archivos extraídos.
-
-## 🚀 Instalación
-
-### Requisitos Previos
-
--   [Rust](https://rustup.rs/) (Edición 2021)
--   [Node.js](https://nodejs.org/) (v18+)
--   [Playwright](https://playwright.dev/)
-
-### Pasos
-
-1.  **Clonar el repositorio:**
-    ```bash
-    git clone https://github.com/tu-usuario/bgustscraper.git
-    cd bgustscraper
-    ```
-
-2.  **Instalar dependencias del Worker:**
-    ```bash
-    cd worker
-    npm install
-    npx playwright install chromium
-    cd ..
-    ```
-
-3.  **Compilar el proyecto:**
-    ```bash
-    cargo build --release
-    ```
-
-## 🛠️ Uso
-
-### Modo Interactivo
-Simplemente ejecuta el binario y sigue las instrucciones en pantalla:
-```bash
-./target/release/bgustscraper
+```mermaid
+flowchart TD
+    Ingesta[Fuentes Web / Documentos] -->|Extracción Legal y Semántica| bgustscraper
+    bgustscraper -->|Rastreo Masivo| bgustcrawler
+    bgustcrawler -->|Descargas Distribuidas| bgustdown
+    bgustdown -->|Procesamiento Visual/OCR| bgustreadimg
+    bgustreadimg -->|Datasets Consolidados| bgusttrainer
+    bgusttrainer -->|Modelos Ajustados| bgustserver
+    
+    bgustserver -->|Inferencia / APIs / Tools| bgustflow
+    bgustflow -->|Orquestador de Agentes Stateful| bgustserver
+    
+    bgustsimulator -->|Pruebas de Carga e Integridad| bgustserver
+    bgustengineer -->|Generación de Código Asistida| bgustflow
 ```
 
-### Búsqueda Directa
-Puedes pasar una URL o un prompt de búsqueda como argumento posicional:
-```bash
-./target/release/bgustscraper "Leyes ambientales de Venezuela PDF"
-```
+### 1. Ingesta y ETL Semántica
+*   **[bgustscraper](file:///home/august/code/bgustforge/bgustscraper):** Motor de scraping semántico avanzado que integra inteligencia de lenguaje local (SLM) para la validación ética y legal de términos de servicio y robots.txt antes de la extracción de información.
+*   **[bgustcrawler](file:///home/august/code/bgustforge/bgustcrawler):** Rastreador de red de alto rendimiento diseñado para descubrir y mapear dependencias y recursos de forma semántica.
+*   **[bgustdown](file:///home/august/code/bgustforge/bgustdown):** Gestor optimizado de descarga asíncrona de archivos y flujos de datos.
+*   **[bgustreadimg](file:///home/august/code/bgustforge/bgustreadimg):** Servicio de visión artificial y OCR estructurado para extraer información de documentos escaneados e imágenes de manera semántica.
 
-> **Nota (Coming Soon):** La funcionalidad de Modo Visual (bandera `-v`) está actualmente en cola de desarrollo para futuras optimizaciones de rendering y manejo de IPC en Linux.
+### 2. Procesamiento y Orquestación de Agentes
+*   **[bgustflow](file:///home/august/code/bgustforge/bgustflow):** Orquestador de flujos de trabajo y agentes de IA autónomos. Utiliza grafos dirigidos orientados a estado (State Graphs) con almacenamiento de checkpoints persistentes en SurrealDB. Integra un servidor **Axum** para soportar comunicaciones asíncronas y eventos en tiempo real (SSE/WebSockets).
+*   **[bgustengineer](file:///home/august/code/bgustforge/bgustengineer):** Microservicio especializado en la generación automatizada de código y refactorización asistida por IA para acelerar desarrollos.
 
-## ⚖️ Ética y Legalidad
+### 3. Entrenamiento y Servicio (Serving)
+*   **[bgusttrainer](file:///home/august/code/bgustforge/bgusttrainer):** Módulo encargado de la preparación de conjuntos de datos (Dataset curation) y la orquestación del entrenamiento local, fine-tuning y optimización de modelos de lenguaje.
+*   **[bgustserver](file:///home/august/code/bgustforge/bgustserver):** API Gateway central y servidor de inferencia de baja latencia encargado de exponer los modelos de la forja y proveer un catálogo de herramientas (tools) del ecosistema.
+*   **[bgustsimulator](file:///home/august/code/bgustforge/bgustsimulator):** Entorno de pruebas de carga y simulación diseñado para estresar las APIs de inferencia y evaluar la resiliencia del ecosistema bajo demanda extrema.
 
-`bgustscraper` prioriza el archivo `robots.txt` y las páginas de términos legales detectadas en el sitio. Si el análisis semántico local determina que el sitio prohíbe el scraping automatizado, la tarea se detendrá inmediatamente para proteger la integridad legal del usuario.
+---
 
-## 📜 Licencia y Créditos
+## ⚙️ Principios de Diseño
 
-Este proyecto se distribuye bajo la licencia MIT. Consulta el archivo [CREDITS.md](./CREDITS.md) para ver la lista completa de bibliotecas de terceros y modelos de IA utilizados.
+1.  **Independencia de Servicios:** Ningún servicio está atado de manera rígida a otro. Cada componente cuenta con sus propios contratos de API expuestos vía HTTP/gRPC.
+2.  **Eficiencia y Rendimiento Local:** La mayoría de los servicios de procesamiento y servicio están escritos en **Rust**, garantizando la mínima huella de memoria y latencias ultrabajas en entornos autohospedados.
+3.  **Transparencia Legal e Integridad:** Los procesos de ingesta incorporan validación por IA para asegurar que las políticas de cumplimiento sean respetadas de origen.
+
+---
+
+## 🛠️ Desarrollo Local
+
+Este repositorio principal actúa como el paraguas organizativo y de desarrollo para el espacio de trabajo local (Workspace de Cargo). Los repositorios individuales de cada microservicio se mantienen de forma independiente para facilitar despliegues modulares en producción.
+
+Para levantar el entorno completo de forma orquestada, consulta el archivo [docker-compose.yml](file:///home/august/code/bgustforge/docker-compose.yml) y el script de monitoreo [forge-monitor.sh](file:///home/august/code/bgustforge/forge-monitor.sh).
+

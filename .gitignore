@@ -2,3 +2,20 @@
 /venv/
 .DS_Store
 *.log
+
+# Microservicios locales (repositorios independientes)
+/bgustcrawler/
+/bgustdown/
+/bgustdown-landing/
+/bgustengineer/
+/bgustflow/
+/bgustreadimg/
+/bgustscraper/
+/bgustserver/
+/bgustsimulator/
+/bgusttrainer/
+/bgustui/
+
+# Directorios de uso local exclusivo
+/.GCC/
+/docs/
