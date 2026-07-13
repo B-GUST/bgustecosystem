@@ -1343,7 +1343,7 @@ dependencies = [
 
 [[package]]
 name = "bgustcrawler"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "aws-config",
@@ -1371,7 +1371,7 @@ dependencies = [
 
 [[package]]
 name = "bgustdown"
-version = "0.1.4"
+version = "0.2.0"
 dependencies = [
  "arrow",
  "arrow-array",
@@ -1476,7 +1476,7 @@ dependencies = [
 
 [[package]]
 name = "bgustreadimg"
-version = "0.1.7"
+version = "0.2.0"
 dependencies = [
  "image 0.24.9",
  "js-sys",
@@ -1489,7 +1489,7 @@ dependencies = [
 
 [[package]]
 name = "bgustscraper"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "axum 0.7.9",
