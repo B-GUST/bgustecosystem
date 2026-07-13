@@ -1476,16 +1476,15 @@ dependencies = [
 
 [[package]]
 name = "bgustreadimg"
-version = "0.1.4"
+version = "0.1.7"
 dependencies = [
  "image 0.24.9",
- "napi",
- "napi-build",
- "napi-derive",
+ "js-sys",
  "ndarray 0.15.6",
  "ort",
  "sysinfo 0.29.11",
  "tokio",
+ "wasm-bindgen",
 ]
 
 [[package]]
@@ -4000,9 +3999,9 @@ dependencies = [
 
 [[package]]
 name = "der"
-version = "0.8.0"
+version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "71fd89660b2dc699704064e59e9dba0147b903e85319429e131620d022be411b"
+checksum = "a69dedd701da44b0536442edf09c81a64b0ab97a7a4a5e3d1971f00027cbc63d"
 dependencies = [
  "pem-rfc7468 1.0.0",
  "zeroize",
@@ -12684,7 +12683,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dea7109cdcd5864d4eeb1b58a1648dc9bf520360d7af16ec26d0a9354bafcfc0"
 dependencies = [
  "base64 0.22.1",
- "der 0.8.0",
+ "der 0.8.1",
  "log",
  "native-tls",
  "percent-encoding",

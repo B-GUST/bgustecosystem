@@ -57,5 +57,22 @@ flowchart TD
 
 Este repositorio principal actúa como el paraguas organizativo y de desarrollo para el espacio de trabajo local (Workspace de Cargo). Los repositorios individuales de cada microservicio se mantienen de forma independiente para facilitar despliegues modulares en producción.
 
-Para levantar el entorno completo de forma orquestada, consulta el archivo [docker-compose.yml](file:///home/august/code/bgustforge/docker-compose.yml) y el script de monitoreo [forge-monitor.sh](file:///home/august/code/bgustforge/forge-monitor.sh).
+Para levantar el entorno completo de forma orquestada, consulta el archivo [docker-compose.yml](file:///home/august/code/bgustecosystem/docker-compose.yml) y el script de monitoreo [forge-monitor.sh](file:///home/august/code/bgustecosystem/forge-monitor.sh).
+
+---
+
+## 📄 Licencia y Transición a BSL 1.1
+
+A partir de la versión `0.2.0` (o equivalentes de transición para cada componente), el ecosistema **bgustecosystem** y sus microservicios dejan de utilizar la licencia MIT y adoptan la **Business Source License 1.1 (BSL 1.1)**. 
+
+Este cambio está diseñado para proteger a los creadores (**Benito August / B-GUST**) de abusos comerciales a gran escala, permitiendo al mismo tiempo el acceso público al código fuente, su modificación y distribución para todos los fines de desarrollo y pruebas no productivas, así como para uso comercial en pequeña escala (entidades con un máximo de 5 empleados e ingresos brutos anuales menores a $100,000 USD).
+
+Los términos de la licencia BSL 1.1 estipulan que el software se convertirá automáticamente en código de código abierto bajo la licencia **Apache License, Version 2.0** a los 4 años de su lanzamiento (Fecha de cambio: 12 de Julio de 2030).
+
+Las versiones anteriores (versiones `0.1.x` e inferiores) siguen estando licenciadas bajo los términos de la licencia MIT original, preservada en los archivos [LICENSE-MIT](file:///home/august/code/bgustecosystem/LICENSE-MIT) de cada directorio.
+
+Para más detalles, consulta el archivo [LICENSE](file:///home/august/code/bgustecosystem/LICENSE).
+Para cualquier consulta o solicitud de licencia comercial comercial a gran escala, puedes contactarnos en:
+*   **Sitio Web:** [bgustops.com](https://bgustops.com)
+*   **Correo Electrónico:** [services@bgustops.com](mailto:services@bgustops.com)
 
