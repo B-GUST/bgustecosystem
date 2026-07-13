@@ -20,3 +20,10 @@
 # Directorios de uso local exclusivo
 /.GCC/
 /docs/
+/.aiyoucli/
+/.claude/
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md
+/skills-lock.json
+/bgustreadimg-landing/
