@@ -1,0 +1,260 @@
+version: 2
+mode: git
+created: "2026-05-26T01:33:04Z"
+config:
+  proactive_commits: true
+  worktree_ttl: 24h
+  bridge_to_aiyoucli: auto
+
+current_branch: HEAD
+main
+
+timeline:
+  - id: INIT
+    hash: none
+    intent: "gcc initialized"
+    branch: HEAD
+main
+    date: "2026-05-26T01:33:04Z"
+
+
+  - id: C001
+    hash: b03bf6c
+    intent: "initial setup: project scaffold and dependencies"
+    note: "Configuradas dependencias para CLI (clap), async (tokio) y parsing básico (scraper)."
+    branch: master
+    date: "2026-05-26T02:31:06Z"
+
+  - id: C002
+    hash: 35d0a17
+    intent: "Phase 1: Implement base CLI and DuckDuckGo search integration"
+    note: "CLI funcional con soporte para URL directa o prompt de búsqueda. Integrado DuckDuckGo HTML para resolución de semillas."
+    branch: master
+    date: "2026-05-26T02:33:52Z"
+
+  - id: C003
+    hash: 184da2f
+    intent: "Phase 2 & 3: Playwright stealth worker and document extraction"
+    note: "Integrado worker de Playwright para bypass anti-bot y lógica de extracción de documentos (PDF, CSV, Excel)."
+    branch: master
+    date: "2026-05-26T02:40:24Z"
+
+  - id: C004
+    hash: 7156981
+    intent: "Phase 4: Legal compliance module with local LLM integration skeleton"
+    note: "Implementada detección de páginas legales y esqueleto de inferencia con Candle. El scraper ahora valida la legalidad antes de proceder con la extracción."
+    branch: master
+    date: "2026-05-26T02:43:38Z"
+
+  - id: C005
+    hash: 3f50979
+    intent: "UX improvement: Added progress bars and status messages"
+    note: "Implementado indicatif para dar feedback visual durante el scraping, búsqueda y análisis legal. Se resolvieron los problemas de UX reportados por el usuario."
+    branch: master
+    date: "2026-05-26T04:17:25Z"
+
+  - id: C006
+    hash: 5c0ea10
+    intent: "Advanced navigation and Qwen-0.5B integration via Burn/HF"
+    note: "Mejorada navegación dinámica en el worker y preparada integración de Qwen-0.5B con Burn y Hugging Face Hub."
+    branch: master
+    date: "2026-05-26T04:27:05Z"
+
+  - id: C007
+    hash: 8d81ae7
+    intent: "Branding and Interactive Downloads"
+    note: "Añadido banner ASCII, gestión de descargas con MultiSelect y almacenamiento local en la carpeta downloads/."
+    branch: master
+    date: "2026-05-26T13:57:50Z"
+
+  - id: C008
+    hash: 6fa3dc7
+    intent: "UX: Download progress and live activity heartbeat"
+    note: "Implementadas barras de progreso detalladas (MB/KB/%) para descargas y logs de actividad en tiempo real para evitar la sensación de bloqueo durante el scraping."
+    branch: master
+    date: "2026-05-26T14:27:17Z"
+
+  - id: C009
+    hash: c14f5dd
+    intent: "Refactor: Local-first NLP core and offline independence"
+    note: "Cambiado el flujo de carga de modelos para priorizar 'models/nlp-core/'. Se migró a SmolLM2-135M por ser más abierto y ligero para ejecuciones locales, resolviendo el error 401 de HF."
+    branch: master
+    date: "2026-05-26T14:43:09Z"
+
+  - id: C010
+    hash: a2a249f
+    intent: "Docs: Update README and create CREDITS"
+    note: "Documentada la visión, arquitectura e instrucciones de instalación. Creado archivo de créditos para licencias de terceros y modelos de IA."
+    branch: master
+    date: "2026-05-26T15:01:25Z"
+
+  - id: C011
+    hash: 68aac63
+    intent: "Fix: Resolve deadlock in download loop"
+    note: "Refactorizada la lógica de descarga para eliminar el uso de block_on dentro de contextos async, lo cual causaba bloqueos (deadlocks). Ahora las descargas se procesan correctamente con await nativo fuera del bloque de suspensión de la UI."
+    branch: master
+    date: "2026-05-26T15:10:05Z"
+
+  - id: C012
+    hash: 7d752c7
+    intent: "Refactor: Robust downloader with SSL bypass and domain correction"
+    note: "Implementada tolerancia a fallos SSL (danger_accept_invalid_certs) y corrección automática de dominios .gov.ve a .gob.ve para mayor compatibilidad con sitios gubernamentales."
+    branch: master
+    date: "2026-05-26T15:18:02Z"
+
+  - id: C013
+    hash: 4825cf6
+    intent: "Fix: Decode and normalize DuckDuckGo search URLs"
+    note: "Corregida la lógica de búsqueda para decodificar las redirecciones de DuckDuckGo y asegurar URLs absolutas (https), permitiendo que el scraper navegue correctamente tras usar un prompt."
+    branch: master
+    date: "2026-05-26T15:31:20Z"
+
+  - id: C014
+    hash: a7f4b13
+    intent: "Enhance: Stealth worker and CAPTCHA diagnostics"
+    note: "Integrado puppeteer-extra-plugin-stealth en el worker de Playwright, scroll suave y emulación de comportamiento humano para evadir bloqueos de Cloudflare. Añadida detección y reporte de CAPTCHAs en el core de Rust."
+    branch: master
+    date: "2026-05-26T16:12:54Z"
+
+  - id: C015
+    hash: 3df8ee4
+    intent: "Feature: Interactive mode for CAPTCHA solving"
+    note: "Añadida la opción --interactive (-i) para lanzar el navegador en modo visual. Esto permite al usuario resolver CAPTCHAs manualmente en sitios con protecciones agresivas antes de proceder con la extracción."
+    branch: master
+    date: "2026-05-26T17:14:53Z"
+
+  - id: C016
+    hash: 7ff890e
+    intent: "Feature: Triple-engine scraping (Markdown, Proxy, Stealth)"
+    note: "Modo visual postergado para fix profundo en Linux. Añadido Turndown, Cloudscraper y lista de proxies."
+    branch: master
+    date: "2026-05-26T20:18:25Z"
+
+  - id: C017
+    hash: 4ab21f8
+    intent: "Arch: DAG-based Orchestrator with Data Pointers and LakeFS"
+    note: "Consenso del ecosistema: 1. Orquestación Petgraph+Tokio. 2. Redpanda+Arrow para transporte. 3. SurrealDB como metadato y puntero a MinIO. 4. LakeFS para versionado de datos (Data Lineage). 5. MLflow para modelos."
+    branch: feature/bgustserver-integration
+    date: "2026-05-26T23:00:58Z"
+
+  - id: C018
+    hash: 587a26b
+    intent: "Feature: bgustrainer (MLOps) & MLflow integration"
+    note: "Pipeline completo: Crawler -> Engineer -> Trainer. Integrado MLflow en Docker. Burn versionado a 0.14 para consistencia."
+    branch: feature/bgustengineer-service
+    date: "2026-05-27T00:15:42Z"
+
+  - id: C019
+    hash: 6e1679d
+    intent: "MLOps: Modularization & Independence Plan"
+    note: "Plan para convertir el monorepo en 4 servicios independientes con Docker, README detallado y ciclo MLOps completo (LakeFS/MLflow). Prioridad: Independencia de cada módulo para comercialización futura."
+    branch: feature/bgustengineer-service
+    date: "2026-05-27T02:24:41Z"
+
+  - id: C020
+    hash: 5078c93
+    intent: "Feature: Distributed ingestion orchestrator with scheduler and deduplication"
+    note: "bgustcrawler refactorizado como orquestador de ingesta distribuido. Integrado tokio-cron-scheduler con tareas dinámicas desde SurrealDB, filtro Bloom nativo para deduplicación de URLs, y cálculo SHA-256 con publicación de metadatos completos a crawl_results en Redpanda."
+    branch: main
+    date: "2026-06-03T12:30:00Z"
+
+  - id: C021
+    hash: d519939
+    intent: "Feature: Multi-tenant ETL service with dynamic tokenization and Parquet export"
+    note: "bgustengineer implementado como servicio ETL dinámico multi-inquilino. Consume crawl_results, aplica reglas de preprocesamiento por proyecto desde SurrealDB, tokenización con caché dinámica (SmolLM2-135M local o HF Hub), exportación a Apache Parquet con columnas de control y notificación a training_tasks."
+    branch: main
+    date: "2026-06-03T12:45:00Z"
+
+  - id: C022
+    hash: 547414d
+    intent: "Feature: Multi-functional BERT trainer with MLflow lineage and early stopping"
+    note: "bgusttrainer completado con 3 cabezales de tarea (MLM, Classification, NER/TokenClassification), routing dinámico por dominio (finance/news→classification, legal/ner→NER, default→MLM), data lineage completo en MLflow (client_id, project_id, sha256, url, pointer), carga de checkpoints safetensors, y early stopping por olvido catastrófico basado en perplejidad."
+    date: "2026-06-03T22:28:52Z"
+
+  - id: C023
+    hash: HEAD
+    intent: "Arch: Enforce 100% local microservices architecture & localized models"
+    note: "Se movieron los modelos de IA a carpetas 'models/' individuales por microservicio. Se bloqueó estrictamente el uso de Hugging Face API en bgustscraper, bgustengineer y bgustcrawler para garantizar inferencia 100% offline. Creado docs/ARCHITECTURE_GCC.md."
+    branch: main
+    date: "2026-06-04T00:15:00Z"
+
+  - id: C024
+    hash: bd299d17
+    intent: "Feature: Implement bgustui console and secure inferencing playground"
+    note: "Desarrollado el frontend bgustui con Dioxus 0.5 y Tailwind CSS. Implementa monitoreo general, visualizador de reglas de preprocesamiento, trigger manual para entrenamiento, gestión de llaves del inquilino y un playground interactivo para validar la inferencia AES-256-GCM y autenticación por JWT de bgustserver. Corregidos problemas de tipados en SurrealDB 3.x, colisiones de nombres de características de Dioxus y dependencias faltantes (libxdo)."
+    branch: master
+    date: "2026-06-04T06:00:00Z"
+
+  - id: C025
+    hash: ff80983
+    intent: "Docs: Update CREDITS.md with ICDAR '97 DOI and analyze Sauvola OCR/ML architecture"
+    note: "Actualizado el archivo CREDITS.md en bgustreadimg para incluir el DOI del paper original de Sauvola (10.1109/ICDAR.1997.619831) y el de Pattern Recognition 2000. Se analizó y documentó cómo se alinea la arquitectura del módulo de inferencia ONNX (Surya OCR / Table Transformer) con los conceptos de Machine Learning y el OCR moderno en el ecosistema."
+    branch: main
+    date: "2026-07-08T15:26:00Z"
+
+  - id: C026
+    hash: f3f3278b
+    intent: "Pre-Fase: Create bgust-common shared crate with auth, config, types, telemetry"
+    note: "Creado bgust-common como crate compartido del workspace. auth module: JWT create/validate, Claims struct, auth_middleware. config module: env_or/env_or_panic helpers, path resolvers (models_dir, data_dir), service endpoint configs, CORS/TLS helpers. telemetry module: standardized tracing init. types module: HealthResponse, ApiError, Pagination. Agregado al workspace Cargo.toml."
+    branch: main
+    date: "2026-07-28T00:00:00Z"
+
+  - id: C027
+    hash: 19ddc56d
+    intent: "S0: Add cors_layer to bgust-common config, improve auth module"
+    note: "cors_layer() function que lee ALLOWED_ORIGINS env y configura CORS dinámicamente. Fallback a permissive si está vacío o es *. Limpieza de imports no usados."
+    branch: main
+    date: "2026-07-28T00:00:00Z"
+
+  - id: C028
+    hash: c6af089a
+    intent: "S0.3: Harden root .gitignore with security patterns"
+    note: "Agregado /secrets/, *.pem, *.key, credentials, .env al root .gitignore."
+    branch: main
+    date: "2026-07-28T00:00:00Z"
+
+  - id: C029
+    hash: a2197024
+    intent: "S1: OpenAPI/Swagger UI en bgustserver, scraper, flow, simulator, forge"
+    note: "S1 completada. utoipa v4 + utoipa-swagger-ui v7 en los 5 microservicios HTTP con handlers anotados, ApiDoc inline en cada main.rs, y Swagger UI montado en /docs. Servicios: bgustserver, bgustscraper, bgustflow, bgustsimulator, bgustforge. Compilación limpia en todos. bgust-common types con #[derive(ToSchema)]."
+    branch: main
+    date: "2026-07-28T00:00:00Z"
+
+worktrees: []
+
+decisions:
+  - id: D001
+    title: "Ecosistema de Ingesta Autónoma y Sincronía MLOps"
+    date: "2026-06-03T12:28:56Z"
+    status: "APPROVED"
+    description: "1. Redefinir bgustcrawler como orquestador de ingesta distribuido y programado guiado por Kafka. 2. Integrar bgustdown y bgustscraper como librerías core dentro de bgustcrawler. 3. Priorizar la robustización y optimización de ingesta y ETL antes del entrenamiento de modelos."
+
+  - id: D002
+    title: "Servicio de Simulación y Diagnóstico bgustsimulator"
+    date: "2026-06-03T20:10:00Z"
+    status: "PENDING"
+    description: "Evaluación de un simulador Monte Carlo / Nash como servicio de diagnóstico previo a la ingesta (bgustsimulator) para validar casos, predecir costos de tokens y tasas de éxito de binarización sin interferir en el pipeline de producción."
+
+  - id: D003
+    title: "Arquitectura Estricta 100% Local, Microservicios Autónomos y Rust-First"
+    date: "2026-06-04T00:15:00Z"
+    status: "APPROVED"
+    description: "1. Aislamiento físico de modelos en carpetas 'models/' por cada microservicio. 2. Ejecución 100% local (offline-first) sin APIs externas ni descargas de modelos en runtime. 3. Rust como lenguaje principal. 4. Optimización extrema de memoria (prohibido incorporar SDKs masivos tipo S3/PyTorch si existen alternativas como ort/candle). *Ninguna nueva implementación puede quebrantar estas 4 premisas.*"
+
+  - id: D004
+    title: "Seguridad y Delivery de Inferencia en Rust con Dioxus Desktop"
+    date: "2026-06-04T06:00:00Z"
+    status: "APPROVED"
+    description: "1. Crear consola de administración bgustui en Rust utilizando Dioxus 0.5 (Desktop/Webview). 2. Integrar panel criptográfico para depurar encriptación AES-256-GCM y tokenización de JWT en bgustserver. 3. Soportar monitoreo local de reglas de ingesta, health status y entrenamiento sin intermediarios web."
+
+  - id: D005
+    title: "Arquitectura Modular de 'Forja' para Entrenamiento e Inferencia Híbrida"
+    date: "2026-06-11T03:41:00Z"
+    status: "PENDING"
+    description: "Refactorización de bgusttrainer a una arquitectura atómica que permita la destilación Transformer-to-SSM, híbridos secuenciales (BERT+Mamba) y traductores isomórficos de embeddings (Procrustes, K-Means, Decision Trees) gestionados por recetas en SurrealDB."
+
+  - id: D006
+    title: "Plan Consolidado de Seguridad, OpenAPI y Documentación"
+    date: "2026-07-28T00:00:00Z"
+    status: "APPROVED"
+    description: "Plan integral en 9 fases: S0 (seguridad y gobernanza — secrets a env, paths configurables, hardening .gitignore, CORS/TLS), S1 (OpenAPI/Swagger con utoipa en todos los servicios), Fase 0 (brechas bgustserver), Fase 1 (bgustsimulator D002), Fase 2 (bgustflow DAG), Fase 3 (ForgedBackbone trait), Fase 4 (Forge D005), Fase 5 (conectores + UI), S2 (mdBook bilingüe EN/ES + Rustdoc). Cada fase incluye utoipa desde el diseño. Creado crate bgust-common como Pre-Fase."
