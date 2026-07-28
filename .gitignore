@@ -27,3 +27,10 @@
 /GEMINI.md
 /skills-lock.json
 /bgustreadimg-landing/
+
+# Secrets and credentials
+/secrets/
+*.pem
+*.key
+credentials
+.env
