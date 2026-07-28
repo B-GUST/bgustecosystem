@@ -1,5 +1,6 @@
 [workspace]
 members = [
+    "bgust-common",
     "bgustscraper",
     "bgustcrawler",
     "bgustserver", "bgustengineer", "bgusttrainer",
