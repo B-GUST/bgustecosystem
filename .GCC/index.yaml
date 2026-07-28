@@ -227,6 +227,13 @@ main
     branch: main
     date: "2026-07-28T00:00:00Z"
 
+  - id: C031
+    hash: 810b840
+    intent: "Fase 1: Nash equilibrium, volume forecasting, binarization prediction"
+    note: "Fase 1 completada en bgustsimulator. 3 nuevos módulos: (1) nash.rs con simulador de equilibrio Nash (fictitious play) para 2 jugadores, (2) diagnostic.rs con forecasting de costos por volumen y descuentos progresivos, (3) diagnostic.rs con predicción de éxito de binarización/OCR basada en page_count, DPI, color_depth, idioma. OpenAPI v0.2.0 con 3 tags. Compilación limpia."
+    branch: main
+    date: "2026-07-28T00:00:00Z"
+
 worktrees: []
 
 decisions:
