@@ -1,4 +1,5 @@
 use std::path::PathBuf;
+use tower_http::cors::{CorsLayer, Any};
 
 pub fn env_or_panic(key: &str) -> String {
     std::env::var(key).unwrap_or_else(|_| {
@@ -101,4 +102,27 @@ pub fn tls_config() -> Option<(String, String)> {
 
 pub fn aes_encryption_key() -> String {
     env_or("AES_ENCRYPTION_KEY", "0000000000000000000000000000000000000000000000000000000000000000")
+}
+
+pub fn cors_layer() -> CorsLayer {
+    let origins = allowed_origins();
+    if origins.is_empty() || origins == vec!["*"] {
+        CorsLayer::permissive()
+    } else {
+        let mut layer = CorsLayer::new()
+            .allow_methods(Any)
+            .allow_headers(Any);
+        for origin in &origins {
+            if origin == "*" {
+                return CorsLayer::permissive();
+            }
+        }
+        let origins: Vec<axum::http::HeaderValue> = origins.iter()
+            .filter_map(|o| o.parse().ok())
+            .collect();
+        if !origins.is_empty() {
+            layer = layer.allow_origin(origins);
+        }
+        layer
+    }
 }

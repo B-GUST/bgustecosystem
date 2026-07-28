@@ -1438,6 +1438,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "axum 0.7.9",
+ "bgust-common",
  "petgraph 0.6.5",
  "polars",
  "rdkafka",
@@ -1510,6 +1511,7 @@ version = "0.2.0"
 dependencies = [
  "anyhow",
  "axum 0.7.9",
+ "bgust-common",
  "burn",
  "chrono",
  "clap",
@@ -1542,6 +1544,7 @@ dependencies = [
  "anyhow",
  "axum 0.7.9",
  "base64 0.22.1",
+ "bgust-common",
  "bgustcrawler",
  "dioxus",
  "hex",
