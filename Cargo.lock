@@ -1343,7 +1343,7 @@ dependencies = [
 
 [[package]]
 name = "bgust-common"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "axum 0.7.9",
@@ -1435,7 +1435,7 @@ dependencies = [
 
 [[package]]
 name = "bgustflow"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "axum 0.7.9",
@@ -1460,10 +1460,11 @@ dependencies = [
 
 [[package]]
 name = "bgustforge"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "axum 0.7.9",
+ "bgust-common",
  "bollard",
  "reqwest 0.11.27",
  "serde",
@@ -1483,6 +1484,7 @@ dependencies = [
  "anyhow",
  "aws-config",
  "aws-sdk-s3",
+ "bgust-common",
  "burn",
  "polars",
  "rdkafka",
@@ -1545,7 +1547,7 @@ dependencies = [
 
 [[package]]
 name = "bgustserver"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aes-gcm",
  "anyhow",
@@ -1560,6 +1562,7 @@ dependencies = [
  "polars",
  "rand 0.8.6",
  "rdkafka",
+ "reqwest 0.11.27",
  "serde",
  "serde_json",
  "sha2 0.10.9",
