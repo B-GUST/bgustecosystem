@@ -22,7 +22,11 @@ struct Cli {
 #[derive(Subcommand, Debug)]
 enum Command {
     /// Lift infrastructure + microservices with dynamic ports and an encrypted registry
-    Up,
+    Up {
+        /// Interactively select microservices to launch
+        #[arg(short, long)]
+        interactive: bool,
+    },
     /// Show registered services and their health
     Status,
     /// Run a Monte Carlo simulation against bgustsimulator
@@ -94,7 +98,13 @@ enum Command {
 async fn main() -> Result<()> {
     let cli = Cli::parse();
     match cli.command {
-        Command::Up => up::run().await,
+        Command::Up { interactive } => {
+            if interactive {
+                up::run_interactive().await
+            } else {
+                up::run().await
+            }
+        }
         Command::Status => api::status().await,
         Command::Algorithms { name, run, payload } => api::algorithms(name.as_deref(), run, payload.as_deref()).await,
         Command::Qlora { rank, alpha, lr } => api::qlora(rank, alpha, lr).await,

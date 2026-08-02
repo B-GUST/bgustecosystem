@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-c5721ef4.js";
+            window.path_to_searchindex_js = "searchindex-2cfaa71e.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-144da79d.js"></script>
+        <script src="toc-c44e5e37.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -208,6 +208,58 @@ serving stack, governed by a strict <strong>local-only / offline-first / Rust-fi
 <li>For training/inference design, see <a href="#forge-recipes">Forge Recipes</a>.</li>
 <li>For deployment constraints, see <a href="#local-first-policy">Local-First Policy</a>.</li>
 </ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="b-gust-ecosystem-master-guide-executive--audit-documentation"><a class="header" href="#b-gust-ecosystem-master-guide-executive--audit-documentation">B-GUST Ecosystem Master Guide (Executive &amp; Audit Documentation)</a></h1>
+<p>For full audit and investor documentation, consult the official document at <a href="file:///home/august/code/bgustecosystem/docs/master_ecosystem_guide_and_architecture.md"><code>docs/master_ecosystem_guide_and_architecture.md</code></a>.</p>
+<hr>
+<h2 id="executive-summary"><a class="header" href="#executive-summary">Executive Summary</a></h2>
+<p><strong><code>bgustecosystem</code></strong> is a 100% <strong>Offline-First / Local-First</strong> AI and MLOps modular ecosystem written in <strong>pure native Rust</strong>.</p>
+<h3 id="highlights-for-investors-and-auditors"><a class="header" href="#highlights-for-investors-and-auditors">Highlights for Investors and Auditors:</a></h3>
+<ol>
+<li><strong>Zero-API Governance</strong>: Absolute data privacy, GDPR compliance, and total elimination of recurring third-party API costs (OpenAI, Anthropic).</li>
+<li><strong>Extreme Resource Efficiency</strong>:
+<ul>
+<li>Local adapter training via manual analytical gradient derivation (<strong>under 100MB VRAM overhead</strong>).</li>
+<li>Massive Mixture-of-Experts (MoE) 30B+ inference on entry-level GPUs (6GB VRAM) via NVMe SSD disk streaming.</li>
+</ul>
+</li>
+<li><strong>Decoupled Hexagonal Architecture</strong>:
+<ul>
+<li>9 autonomous microservices operating independently or orchestrated in a swarm.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="microservices--endpoints-overview"><a class="header" href="#microservices--endpoints-overview">Microservices &amp; Endpoints Overview</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Microservice</th><th style="text-align: left">Default Port</th><th style="text-align: left">Primary Purpose</th><th style="text-align: left">Key Endpoints</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>bgustserver</code></strong></td><td style="text-align: left"><code>3000</code></td><td style="text-align: left">Gateway API &amp; Redpanda/Kafka Bus</td><td style="text-align: left"><code>POST /crawl</code>, <code>POST /simulate</code>, <code>GET /health</code></td></tr>
+<tr><td style="text-align: left"><strong><code>bgustalgorithms</code></strong></td><td style="text-align: left"><code>8088</code></td><td style="text-align: left">13 Pure Analytical Algorithms</td><td style="text-align: left"><code>GET /algorithms</code>, <code>POST /algorithms/{name}/run</code></td></tr>
+<tr><td style="text-align: left"><strong><code>bgusttrainer</code></strong></td><td style="text-align: left"><code>5001</code></td><td style="text-align: left">Deep Learning Training (BERT/Mamba/ISA)</td><td style="text-align: left">Model Checkpoints, QLoRA Manual Autograd</td></tr>
+<tr><td style="text-align: left"><strong><code>bgustforge</code></strong></td><td style="text-align: left"><code>5002</code></td><td style="text-align: left">Model Forge &amp; Isomorphic Translators</td><td style="text-align: left"><code>GET /recipes</code>, <code>POST /plan</code></td></tr>
+<tr><td style="text-align: left"><strong><code>bgustflow</code></strong></td><td style="text-align: left"><code>5005</code></td><td style="text-align: left">DAG Execution Engine</td><td style="text-align: left"><code>POST /v1/threads</code>, <code>GET /v1/threads/{id}/state</code></td></tr>
+<tr><td style="text-align: left"><strong><code>bgustsimulator</code></strong></td><td style="text-align: left"><code>8085</code></td><td style="text-align: left">Preventive Diagnostics (Monte Carlo/Nash)</td><td style="text-align: left"><code>POST /simulate</code></td></tr>
+<tr><td style="text-align: left"><strong><code>bgustcrawler</code></strong></td><td style="text-align: left">Daemon</td><td style="text-align: left">Distributed Ingestion &amp; Stealth Scraping</td><td style="text-align: left">Redpanda Topic Consumer</td></tr>
+<tr><td style="text-align: left"><strong><code>bgustreadimg</code></strong></td><td style="text-align: left">Interface</td><td style="text-align: left">Multimodal OCR Engine for Documents</td><td style="text-align: left">Extraction Pipelines</td></tr>
+<tr><td style="text-align: left"><strong><code>bgustcli</code></strong></td><td style="text-align: left">Binary</td><td style="text-align: left">Interactive CLI Orchestrator</td><td style="text-align: left"><code>bgustcli up --interactive</code>, <code>bgustcli status</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="installation--deployment"><a class="header" href="#installation--deployment">Installation &amp; Deployment</a></h2>
+<pre><code class="language-bash"># Build full workspace
+cargo build --release
+
+# Interactive deployment (select microservices)
+./target/release/bgustcli up --interactive
+
+# Run an individual microservice in isolated mode
+./target/release/bgustalgorithms
+</code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="architecture"><a class="header" href="#architecture">Architecture</a></h1>
 <p>The ecosystem follows a <strong>layered orchestration pattern</strong>:</p>

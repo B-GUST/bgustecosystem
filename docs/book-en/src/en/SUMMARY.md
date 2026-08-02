@@ -1,6 +1,7 @@
 # Summary
 
 [Introduction](index.md)
+- [Master Guide & Audit](master_guide.md)
 - [Architecture](architecture.md)
 - [Microservices](microservices.md)
 - [Algorithms & Optimization](algorithms_optimization.md)
