@@ -353,6 +353,13 @@ main
     branch: main
     date: "2026-08-02T15:21:00Z"
 
+  - id: C051
+    hash: HEAD
+    intent: "Fase 3: Motor MCP Server & Axum REST API (bgustswarm)"
+    note: "Implementado mcp.rs y api.rs en bgustswarm expuestos en puerto dinamico 5006 y Swagger UI /docs. Registradas 5 herramientas MCP nativas para aiyoucli (profile, triage, compile_prompt, critic_evaluate, shadow_calibrate) con soporte Stdio y HTTP/SSE. Pruebas mcp_test pasaron limpiamente."
+    branch: main
+    date: "2026-08-02T15:22:00Z"
+
 worktrees: []
 
 decisions:
