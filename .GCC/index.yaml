@@ -234,6 +234,27 @@ main
     branch: main
     date: "2026-07-28T00:00:00Z"
 
+  - id: C032
+    hash: 9f81f300
+    intent: "P1: Unify ForgedBackbone trait across bgust-common and bgusttrainer"
+    note: "P1 del plan de unificación completado. Eliminada la colisión de traits ForgedBackbone: (1) bgust-common::forged_backbone (text→Vec<f32>) queda como trait canónico de alto nivel para API pública, (2) bgusttrainer::ForgedBackbone<B> renombrado a BurnForgedBackboneOps<B> (token→Tensor) para evitar conflicto, (3) nuevo módulo bgust-common::forged_backbone_burn con BurnForgedBackbone trait + BurnToForgedBridge para proyectar backbones burn a la interfaz canónica, (4) ForgedBackboneMetadata + BurnAdapterDescriptor para interoperabilidad, (5) bgust-common ahora es dependencia de bgusttrainer vía path, (6) bgusttrainer::burn_adapter expone BackboneHandle (BertBackbone/MambaBackbone/IsaBackbone) implementando ForgedBackbone. 13/13 unit tests pasan. Workspace compila limpio."
+    branch: main
+    date: "2026-07-29T00:00:00Z"
+
+  - id: C033
+    hash: 9f81f300
+    intent: "P2: Implement real burn backbones behind unified BurnForgedBackbone trait"
+    note: "P2 del plan de unificación completado. Implementaciones reales de backbones burn detrás del trait unificado bgust-common::forged_backbone_burn::BurnForgedBackbone: (1) BertUnified<BertBackbone<Wgpu>>, MambaUnified<MambaBackbone<Wgpu>>, IsaUnified<IsaBackbone<Wgpu>> en bgusttrainer/src/burn_unified.rs, (2) BurnTensorWrapper envuelve Tensor<Wgpu,3> e implementa BurnTensorLike con mean-pooling a Vec<f32>, (3) WgpuBackend implementa bgust-common::forged_backbone_burn::Backend con name='wgpu', (4) nuevos getters pub fn d_model() en BertBackbone/MambaBackbone/IsaBackbone para acceder al campo privado, (5) BurnForgedBackbone ahora requiere Send (no Sync) porque el backend fusion de burn no es Sync por OnceCell internos; BurnToForgedBridge requiere Sync explícitamente. 9/9 tests nuevos en burn_unified pasan. 13/13 tests de bgust-common siguen pasando. Workspace compila limpio."
+    branch: main
+    date: "2026-07-29T00:00:00Z"
+
+  - id: C034
+    hash: 2dfee308
+    intent: "S2: bilingual mdBook build script (EN/ES)"
+    note: "S2 iniciada. Añadido scripts/build-docs.sh para generar los libros mdBook bilingües bajo docs/book-en y docs/book-es. El contenido de docs/ permanece solo en local (gitignored), nunca se sube al repositorio remoto. mdbook v0.5.4 compila ambos libros sin errores."
+    branch: main
+    date: "2026-08-01T00:00:00Z"
+
 worktrees: []
 
 decisions:
@@ -246,7 +267,7 @@ decisions:
   - id: D002
     title: "Servicio de Simulación y Diagnóstico bgustsimulator"
     date: "2026-06-03T20:10:00Z"
-    status: "PENDING"
+    status: "IMPLEMENTED"
     description: "Evaluación de un simulador Monte Carlo / Nash como servicio de diagnóstico previo a la ingesta (bgustsimulator) para validar casos, predecir costos de tokens y tasas de éxito de binarización sin interferir en el pipeline de producción."
 
   - id: D003
@@ -264,11 +285,11 @@ decisions:
   - id: D005
     title: "Arquitectura Modular de 'Forja' para Entrenamiento e Inferencia Híbrida"
     date: "2026-06-11T03:41:00Z"
-    status: "PENDING"
+    status: "IMPLEMENTED"
     description: "Refactorización de bgusttrainer a una arquitectura atómica que permita la destilación Transformer-to-SSM, híbridos secuenciales (BERT+Mamba) y traductores isomórficos de embeddings (Procrustes, K-Means, Decision Trees) gestionados por recetas en SurrealDB."
 
   - id: D006
     title: "Plan Consolidado de Seguridad, OpenAPI y Documentación"
     date: "2026-07-28T00:00:00Z"
     status: "APPROVED"
-    description: "Plan integral en 9 fases: S0 (seguridad y gobernanza — secrets a env, paths configurables, hardening .gitignore, CORS/TLS), S1 (OpenAPI/Swagger con utoipa en todos los servicios), Fase 0 (brechas bgustserver), Fase 1 (bgustsimulator D002), Fase 2 (bgustflow DAG), Fase 3 (ForgedBackbone trait), Fase 4 (Forge D005), Fase 5 (conectores + UI), S2 (mdBook bilingüe EN/ES + Rustdoc). Cada fase incluye utoipa desde el diseño. Creado crate bgust-common como Pre-Fase."
+    description: "Plan integral en 9 fases: S0 (seguridad y gobernanza — secrets a env, paths configurables, hardening .gitignore, CORS/TLS), S1 (OpenAPI/Swagger con utoipa en todos los servicios), Fase 0 (brechas bgustserver), Fase 1 (bgustsimulator D002), Fase 2 (bgustflow DAG), Fase 3 (ForgedBackbone trait), Fase 4 (Forge D005), Fase 5 (conectores + UI), S2 (mdBook bilingüe EN/ES + Rustdoc). Cada fase incluye utoipa desde el diseño. Creado crate bgust-common como Pre-Fase. Estado 2026-08-01: S0, S1 y Fase 0-5 implementadas y commitadas; S2 con build script commitado (C034) y libros mdBook generados solo en local."
