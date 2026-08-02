@@ -332,6 +332,13 @@ main
     branch: main
     date: "2026-08-02T13:44:00Z"
 
+  - id: C048
+    hash: HEAD
+    intent: "Especificación de Integración MCP: bgustswarm <-> aiyoucli"
+    note: "Diseñada la integración de la metacognición de B-GUST con aiyoucli vía Model Context Protocol (MCP v1.0). Exposición de 5 herramientas MCP (bgust_metacognition_profile, bgust_metacognition_triage, bgust_metacognition_compile_prompt, bgust_metacognition_critic_evaluate, bgust_metacognition_shadow_calibrate). Documentado en docs/plans/aiyoucli_bgustswarm_mcp_integration_spec.md."
+    branch: main
+    date: "2026-08-02T13:56:00Z"
+
 worktrees: []
 
 decisions:
