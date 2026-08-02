@@ -5,7 +5,7 @@ members = [
     "bgustscraper",
     "bgustcrawler",
     "bgustserver", "bgustengineer", "bgusttrainer",
-    "bgustflow", "bgustsimulator", "bgustforge", "bgustalgorithms",
+    "bgustflow", "bgustsimulator", "bgustforge", "bgustalgorithms", "bgustswarm",
 ]
 exclude = [
     "bgustdown",
