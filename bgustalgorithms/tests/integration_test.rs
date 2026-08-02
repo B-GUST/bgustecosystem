@@ -120,3 +120,34 @@ fn test_monte_carlo_risk() {
     let output = algo.run(input).expect("Monte Carlo risk run failed");
     assert!(output.success);
 }
+
+#[test]
+fn test_moe_expert_streamer() {
+    let catalog = AlgorithmCatalog::new();
+    let algo = catalog.get("moe_expert_streamer").expect("moe_expert_streamer must be registered");
+
+    let input = AlgorithmInput {
+        params: HashMap::new(),
+        data: json!({
+            "input_dim": 4,
+            "num_experts": 8,
+            "top_k": 2,
+            "gating_weights": vec![
+                vec![0.1, 0.2, 0.3, 0.4],
+                vec![0.4, 0.3, 0.2, 0.1],
+                vec![0.5, 0.1, 0.1, 0.1],
+                vec![0.1, 0.5, 0.1, 0.1],
+                vec![0.1, 0.1, 0.5, 0.1],
+                vec![0.1, 0.1, 0.1, 0.5],
+                vec![0.2, 0.2, 0.2, 0.2],
+                vec![0.3, 0.3, 0.1, 0.1]
+            ],
+            "input_vector": vec![1.0, 2.0, 3.0, 4.0]
+        }),
+    };
+
+    let output = algo.run(input).expect("MoE expert streamer run failed");
+    assert!(output.success);
+    let top_k_indices: Vec<usize> = serde_json::from_value(output.result["top_k_indices"].clone()).unwrap();
+    assert_eq!(top_k_indices.len(), 2);
+}

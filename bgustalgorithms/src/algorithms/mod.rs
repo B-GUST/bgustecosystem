@@ -5,6 +5,7 @@ pub mod greedy;
 pub mod hmm;
 pub mod linear_regression;
 pub mod logistic_regression;
+pub mod moe_expert_streamer;
 pub mod monte_carlo_risk;
 pub mod nash_equilibrium;
 pub mod pagerank;
@@ -37,6 +38,7 @@ impl AlgorithmCatalog {
         catalog.register(Arc::new(sentiment_lexicon::SentimentLexiconAlgorithm));
         catalog.register(Arc::new(nash_equilibrium::NashEquilibriumAlgorithm));
         catalog.register(Arc::new(monte_carlo_risk::MonteCarloRiskAlgorithm));
+        catalog.register(Arc::new(moe_expert_streamer::MoeExpertStreamerAlgorithm));
 
         catalog
     }
