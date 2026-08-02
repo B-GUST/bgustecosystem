@@ -65,6 +65,22 @@ enum Command {
         #[arg(long)]
         payload: Option<String>,
     },
+    /// Run Unsloth-style QLoRA step with manual autograd
+    Qlora {
+        #[arg(long, default_value_t = 2)]
+        rank: usize,
+        #[arg(long, default_value_t = 16.0)]
+        alpha: f64,
+        #[arg(long, default_value_t = 0.05)]
+        lr: f64,
+    },
+    /// Run Colibri-style MoE Expert Disk-Streaming
+    MoeStream {
+        #[arg(long, default_value_t = 8)]
+        experts: usize,
+        #[arg(long, default_value_t = 2)]
+        top_k: usize,
+    },
     /// Stop all daemons started by `bgustcli up`
     Stop,
     /// Manage the session master key and encrypted files
@@ -81,6 +97,8 @@ async fn main() -> Result<()> {
         Command::Up => up::run().await,
         Command::Status => api::status().await,
         Command::Algorithms { name, run, payload } => api::algorithms(name.as_deref(), run, payload.as_deref()).await,
+        Command::Qlora { rank, alpha, lr } => api::qlora(rank, alpha, lr).await,
+        Command::MoeStream { experts, top_k } => api::moe_stream(experts, top_k).await,
         Command::Simulate {
             iterations,
             success_rate,

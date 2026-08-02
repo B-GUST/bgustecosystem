@@ -266,3 +266,51 @@ pub async fn algorithms(name: Option<&str>, run: bool, payload: Option<&str>) ->
 
     Ok(())
 }
+
+pub async fn qlora(rank: usize, alpha: f64, lr: f64) -> Result<()> {
+    println!("→ Running Unsloth-style QLoRA step (Rank={rank}, Alpha={alpha}, LR={lr})");
+    let input = vec![vec![1.0, 0.5, 0.2, 0.1], vec![0.2, 0.8, 0.1, 0.4]];
+    let base_weight = vec![
+        vec![0.1, 0.2, 0.3, 0.4],
+        vec![0.4, 0.3, 0.2, 0.1],
+        vec![0.2, 0.2, 0.2, 0.2],
+        vec![0.1, 0.1, 0.1, 0.1],
+    ];
+    let target = vec![vec![0.5, 0.5, 0.5, 0.5], vec![0.8, 0.8, 0.8, 0.8]];
+
+    let mut adapter = bgustrainer::qlora_manual_autograd::QLoraAdapter::new(4, 4, rank, alpha);
+    let (loss, duration_ms) = bgustrainer::qlora_manual_autograd::run_qlora_step(&input, &base_weight, &target, &mut adapter, lr)?;
+
+    println!("✔ QLoRA step finished! Loss: {:.6}, Latency: {} ms", loss, duration_ms);
+    Ok(())
+}
+
+pub async fn moe_stream(experts: usize, top_k: usize) -> Result<()> {
+    println!("→ Running Colibri-style MoE Expert Disk-Streaming (Experts={experts}, Top-K={top_k})");
+    let registry = store();
+    let base = resolve(&registry, "bgustalgorithms", 8088);
+    let client = http_client().await;
+
+    let payload = json!({
+        "params": {},
+        "data": {
+            "input_dim": 4,
+            "num_experts": experts,
+            "top_k": top_k,
+            "gating_weights": (0..experts).map(|e| vec![0.1 * (e + 1) as f64; 4]).collect::<Vec<_>>(),
+            "input_vector": vec![1.0, 2.0, 3.0, 4.0]
+        }
+    });
+
+    let url = format!("{base}/algorithms/moe_expert_streamer/run");
+    println!("→ POST {url}");
+    let resp = client
+        .post(&url)
+        .json(&payload)
+        .send()
+        .await
+        .context("calling bgustalgorithms /run moe_expert_streamer")?;
+    let body: Value = resp.json().await.unwrap_or_else(|_| Value::Null);
+    println!("{}", serde_json::to_string_pretty(&body).unwrap_or_default());
+    Ok(())
+}
