@@ -297,6 +297,13 @@ main
     branch: main
     date: "2026-08-02T12:50:00Z"
 
+  - id: C043
+    hash: HEAD
+    intent: "Fase 3: Offloading Asíncrono de Memoria CPU-RAM / VRAM (bgusttrainer)"
+    note: "Implementado paged_optimizer.rs inspirado en Unsloth: almacenamiento y actualizacion asincrona de vectores de momentos AdamW (m, v) en memoria RAM del sistema (14GB) liberando VRAM para secuencias de contexto mas largas. Pruebas paged_optimizer_test pasaron limpiamente."
+    branch: main
+    date: "2026-08-02T12:54:00Z"
+
 worktrees: []
 
 decisions:
