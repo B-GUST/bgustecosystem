@@ -283,6 +283,13 @@ main
     branch: main
     date: "2026-08-02T11:53:00Z"
 
+  - id: C041
+    hash: HEAD
+    intent: "Fase 1: Motor MoE Disk-Streaming & Memory Mapping (bgustalgorithms & bgustforge)"
+    note: "Implementado algoritmo moe_expert_streamer inspirado en Colibri: mmap2 para carga dinamica de expertos cuantizados INT4 desde SSD NVMe, gating softmax y calculo acelerado SIMD con Rayon. Tests de integracion 7/7 pasaron limpiamente."
+    branch: main
+    date: "2026-08-02T12:43:00Z"
+
 worktrees: []
 
 decisions:
