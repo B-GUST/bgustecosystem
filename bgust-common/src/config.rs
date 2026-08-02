@@ -38,7 +38,7 @@ pub fn resolve_data_path(relative: &str) -> PathBuf {
 }
 
 pub fn surreal_endpoint() -> String {
-    env_or("SURREALDB_ENDPOINT", "127.0.0.1:8000")
+    env_or("SURREALDB_ENDPOINT", "127.0.0.1:8001")
 }
 
 pub fn surreal_user() -> String {
