@@ -374,6 +374,13 @@ main
     branch: main
     date: "2026-08-02T15:24:00Z"
 
+  - id: C054
+    hash: HEAD
+    intent: "Plan Estratégico de Modelo de Negocio, Monetización y Tracción (bgustblueprint)"
+    note: "Definido plan de negocio dual MIT + BSL 1.1 en docs/plans/business_model_and_monetization_blueprint.md con estrategia híbrida B2B SaaS + B2B2C OEM, programa de pilotos pagados ($2.5k/mes) y vitrina B-GUST Studio con calculadora de ahorro de costos API."
+    branch: main
+    date: "2026-08-02T15:27:00Z"
+
 worktrees: []
 
 decisions:
@@ -493,3 +500,9 @@ decisions:
     date: "2026-08-02T13:44:00Z"
     status: "APPROVED"
     description: "Aprobada la adición del 10º microservicio bgustswarm para operacionalizar la metacognición humana y clonación de patrones heurísticos en un DAG de 4 agentes especializados (Analista, Estratega, Creador, Crítico) con bucle de calibración por sombra y compatibilidad sin fricción con estándares de la industria (LangChain, AutoGen, CrewAI, MCP - Model Context Protocol). Plan documentado en docs/plans/ecosystem_audit_and_metacognitive_agent_swarm_proposal.md."
+
+  - id: D012
+    title: "Estrategia de Modelo de Negocio Dual (MIT + BSL 1.1) y Tracción B2B SaaS / B2B2C OEM"
+    date: "2026-08-02T15:27:00Z"
+    status: "APPROVED"
+    description: "Aprobado el plan estratégico de monetización para bgustblueprint: licenciamiento dual MIT para el core abierto y BSL 1.1 para el motor enterprise (bgustswarm metacognitivo, auditoría SOC2 y control plane multitenant); modelo híbrido B2B SaaS para firmas corporativas y B2B2C OEM para ISVs; programa de 3 pilotos pagados ($2,500/mes) para tracción inicial e inversión; y vitrina interactiva B-GUST Studio con calculadora de ahorro de costos de API. Documentado en docs/plans/business_model_and_monetization_blueprint.md."
