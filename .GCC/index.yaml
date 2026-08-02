@@ -339,6 +339,13 @@ main
     branch: main
     date: "2026-08-02T13:56:00Z"
 
+  - id: C049
+    hash: HEAD
+    intent: "Fase 1: Scaffold & Data Structs de Metacognición (bgustswarm)"
+    note: "Creado crate bgustswarm en workspace con esquema profile.rs de autopsia cognitiva en 5 dimensiones (Triage, Estrategia, Tolerancia al Riesgo, Priorización y Sintaxis) y prompt_compiler.rs. Tests unitarios profile_test pasaron limpiamente."
+    branch: main
+    date: "2026-08-02T15:20:00Z"
+
 worktrees: []
 
 decisions:
