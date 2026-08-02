@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-e991d70c.js";
+            window.path_to_searchindex_js = "searchindex-d0c8e894.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-d2d27600.js"></script>
+        <script src="toc-c48bde23.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -209,6 +209,58 @@ ingesta → ETL → entrenamiento → serving, gobernada por una política estri
 <li>Para diseño de entrenamiento/inferencia, consulta <a href="#recetas-forge">Recetas Forge</a>.</li>
 <li>Para restricciones de despliegue, consulta <a href="#política-local-first">Política Local-First</a>.</li>
 </ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="guía-maestra-del-ecosistema-b-gust-documentación-ejecutiva-y-auditoría"><a class="header" href="#guía-maestra-del-ecosistema-b-gust-documentación-ejecutiva-y-auditoría">Guía Maestra del Ecosistema B-GUST (Documentación Ejecutiva y Auditoría)</a></h1>
+<p>Para consultar la documentación completa de auditoría e inversión, puedes revisar el documento oficial en <a href="file:///home/august/code/bgustecosystem/docs/master_ecosystem_guide_and_architecture.md"><code>docs/master_ecosystem_guide_and_architecture.md</code></a>.</p>
+<hr>
+<h2 id="resumen-ejecutivo"><a class="header" href="#resumen-ejecutivo">Resumen Ejecutivo</a></h2>
+<p><strong><code>bgustecosystem</code></strong> es un ecosistema modular de Inteligencia Artificial y MLOps 100% <strong>Offline-First / Local-First</strong> escrito en <strong>Rust nativo</strong>.</p>
+<h3 id="puntos-destacados-para-inversores-y-auditores"><a class="header" href="#puntos-destacados-para-inversores-y-auditores">Puntos Destacados para Inversores y Auditores:</a></h3>
+<ol>
+<li><strong>Gobernanza Cero-APIs</strong>: Privacidad absoluta de datos, cumplimiento de RGPD y eliminación completa de costos recurrentes de APIs de terceros (OpenAI, Anthropic).</li>
+<li><strong>Optimización Extrema de Recursos</strong>:
+<ul>
+<li>Entrenamiento local de adaptadores de modelos mediante derivación analítica manual de gradientes QLoRA (<strong>menos de 100MB de overhead de VRAM</strong>).</li>
+<li>Inferencia de modelos Mixture-of-Experts (MoE) gigantes de más de 30B+ parámetros en tarjetas gráficas de gama de entrada (6GB VRAM) mediante streaming dinámico desde discos NVMe SSD.</li>
+</ul>
+</li>
+<li><strong>Arquitectura Hexagonal Desacoplada</strong>:
+<ul>
+<li>9 microservicios autónomos que pueden operar individualmente o coordinados en enjambre.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="catálogo-de-microservicios-y-endpoints"><a class="header" href="#catálogo-de-microservicios-y-endpoints">Catálogo de Microservicios y Endpoints</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th style="text-align: left">Microservicio</th><th style="text-align: left">Puerto por Defecto</th><th style="text-align: left">Propósito Principal</th><th style="text-align: left">Endpoints Principales</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong><code>bgustserver</code></strong></td><td style="text-align: left"><code>3000</code></td><td style="text-align: left">Gateway API y Bus Redpanda / Kafka</td><td style="text-align: left"><code>POST /crawl</code>, <code>POST /simulate</code>, <code>GET /health</code></td></tr>
+<tr><td style="text-align: left"><strong><code>bgustalgorithms</code></strong></td><td style="text-align: left"><code>8088</code></td><td style="text-align: left">13 Algoritmos Puros Analíticos</td><td style="text-align: left"><code>GET /algorithms</code>, <code>POST /algorithms/{name}/run</code></td></tr>
+<tr><td style="text-align: left"><strong><code>bgusttrainer</code></strong></td><td style="text-align: left"><code>5001</code></td><td style="text-align: left">Entrenamiento Deep Learning (BERT/Mamba/ISA)</td><td style="text-align: left">Model Checkpoints, QLoRA Autograd Manual</td></tr>
+<tr><td style="text-align: left"><strong><code>bgustforge</code></strong></td><td style="text-align: left"><code>5002</code></td><td style="text-align: left">Forja de Modelos y Traductores Isomórficos</td><td style="text-align: left"><code>GET /recipes</code>, <code>POST /plan</code></td></tr>
+<tr><td style="text-align: left"><strong><code>bgustflow</code></strong></td><td style="text-align: left"><code>5005</code></td><td style="text-align: left">Motor de Orquestación DAG</td><td style="text-align: left"><code>POST /v1/threads</code>, <code>GET /v1/threads/{id}/state</code></td></tr>
+<tr><td style="text-align: left"><strong><code>bgustsimulator</code></strong></td><td style="text-align: left"><code>8085</code></td><td style="text-align: left">Diagnóstico Preventivo Monte Carlo / Nash</td><td style="text-align: left"><code>POST /simulate</code></td></tr>
+<tr><td style="text-align: left"><strong><code>bgustcrawler</code></strong></td><td style="text-align: left">Demon</td><td style="text-align: left">Ingesta Distribuida y Scraping Stealth</td><td style="text-align: left">Redpanda Topic Consumer</td></tr>
+<tr><td style="text-align: left"><strong><code>bgustreadimg</code></strong></td><td style="text-align: left">Interfaz</td><td style="text-align: left">Motor OCR Multimodal para Documentos</td><td style="text-align: left">Extraction Pipelines</td></tr>
+<tr><td style="text-align: left"><strong><code>bgustcli</code></strong></td><td style="text-align: left">Binary</td><td style="text-align: left">Orquestación CLI Interactivas</td><td style="text-align: left"><code>bgustcli up --interactive</code>, <code>bgustcli status</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2 id="modos-de-instalación-y-despliegue"><a class="header" href="#modos-de-instalación-y-despliegue">Modos de Instalación y Despliegue</a></h2>
+<pre><code class="language-bash"># Compilar todo el workspace
+cargo build --release
+
+# Despliegue interactivo (seleccionar microservicios)
+./target/release/bgustcli up --interactive
+
+# Ejecutar un microservicio individual en modo aislado
+./target/release/bgustalgorithms
+</code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="arquitectura"><a class="header" href="#arquitectura">Arquitectura</a></h1>
 <p>El ecosistema sigue un <strong>patrón de orquestación por capas</strong>:</p>

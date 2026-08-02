@@ -5,16 +5,47 @@ use crate::process::{DaemonSpec, any_running, spawn_daemon, stop_all};
 
 /// Start docker infra + microservice daemons with dynamic ports and the
 /// encrypted registry (using the session master key when unlocked).
+pub async fn run_interactive() -> Result<()> {
+    use dialoguer::{theme::ColorfulTheme, MultiSelect};
+
+    let all_names = vec![
+        "bgustalgorithms",
+        "bgustsimulator",
+        "bgustserver",
+        "bgustflow",
+        "bgustforge",
+        "bgustscraper",
+    ];
+
+    println!("🤖 Selecciona los microservicios que deseas levantar:");
+    let defaults = vec![true, true, true, true, true, true];
+    let selections = MultiSelect::with_theme(&ColorfulTheme::default())
+        .with_prompt("Presiona ESPACIO para seleccionar/deseleccionar y ENTER para confirmar")
+        .items(&all_names)
+        .defaults(&defaults)
+        .interact()?;
+
+    let chosen: Vec<String> = selections.into_iter().map(|i| all_names[i].to_string()).collect();
+    run_selective(chosen).await
+}
+
 pub async fn run() -> Result<()> {
-    // 1. Stop any stale daemons we manage.
+    run_selective(vec![
+        "bgustalgorithms".to_string(),
+        "bgustsimulator".to_string(),
+        "bgustserver".to_string(),
+        "bgustflow".to_string(),
+        "bgustforge".to_string(),
+        "bgustscraper".to_string(),
+    ]).await
+}
+
+pub async fn run_selective(services: Vec<String>) -> Result<()> {
     if any_running() {
         println!("[up] stale daemons detected — stopping them first");
         stop_all().await?;
     }
 
-    // 2. Docker infra (redpanda, surrealdb, minio, mlflow). Best-effort: a
-    // prior run may already have the containers up, so a name conflict is not
-    // fatal — the daemons still start and can run in memory-only mode.
     println!("[up] ensuring docker infra...");
     let compose_v2 = Command::new("docker")
         .args(["compose", "version"])
@@ -42,7 +73,6 @@ pub async fn run() -> Result<()> {
         println!("[up] docker infra is up");
     }
 
-    // 3. Session master key (in-memory) for encrypted registry writes.
     let key_hex = crate::process::session_key_hex();
     match &key_hex {
         Some(_) => println!("[up] using unlocked session master key (encrypted registry)"),
@@ -55,8 +85,7 @@ pub async fn run() -> Result<()> {
         .map(|h| vec![("BGUST_MASTER_KEY", h.clone())])
         .unwrap_or_default();
 
-    // 4. Spawn daemons. Order matters: services that others depend on first.
-    let daemons = vec![
+    let all_daemons = vec![
         DaemonSpec {
             name: "bgustalgorithms",
             bin: "./target/debug/bgustalgorithms",
@@ -95,14 +124,18 @@ pub async fn run() -> Result<()> {
         },
     ];
 
-    for spec in &daemons {
+    let daemons_to_start: Vec<_> = all_daemons
+        .into_iter()
+        .filter(|d| services.contains(&d.name.to_string()))
+        .collect();
+
+    for spec in &daemons_to_start {
         match spawn_daemon(spec).await {
             Ok(pid) => println!("  ✔ {} started (pid {pid})", spec.name),
             Err(e) => eprintln!("  ✘ {} failed: {e}", spec.name),
         }
     }
 
-    // 5. Brief wait so services register before returning.
     tokio::time::sleep(std::time::Duration::from_secs(2)).await;
     println!("[up] done. Run `bgustcli status` to verify.");
     Ok(())

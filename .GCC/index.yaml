@@ -318,6 +318,13 @@ main
     branch: main
     date: "2026-08-02T13:02:00Z"
 
+  - id: C046
+    hash: HEAD
+    intent: "Documentación Maestra del Ecosistema B-GUST y Menú Interactivo en CLI"
+    note: "Creada la Guía Maestra Ejecutiva y de Arquitectura para Inversionistas y Auditores en docs/master_ecosystem_guide_and_architecture.md. Añadido modo interactivo bgustcli up --interactive con dialoguer MultiSelect para seleccion dinámica de microservicios. Integrados capitulos en mdBook bilingue."
+    branch: main
+    date: "2026-08-02T13:17:00Z"
+
 worktrees: []
 
 decisions:
