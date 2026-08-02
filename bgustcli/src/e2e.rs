@@ -28,12 +28,16 @@ pub async fn run() -> Result<()> {
     api::qlora(2, 16.0, 0.05).await?;
     api::moe_stream(8, 2).await?;
 
-    // 5. Legal pipeline flow (ForgeModelNode is simulated, no heavy model).
-    println!("\n[5/6] Legal processing pipeline...");
+    // 5. Metacognitive Swarm Execution
+    println!("\n[5/7] Metacognitive Agent Swarm execution...");
+    api::swarm("august_heuristics", "e2e_task_001", Some("Refactor pipeline with zero-tolerance rules")).await?;
+
+    // 6. Legal pipeline flow (ForgeModelNode is simulated, no heavy model).
+    println!("\n[6/7] Legal processing pipeline...");
     api::flow("legal_processing_pipeline", true).await?;
 
-    // 6. Final status.
-    println!("\n[6/6] Final status...");
+    // 7. Final status.
+    println!("\n[7/7] Final status...");
     api::status().await?;
 
     println!();
