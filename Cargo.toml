@@ -1,10 +1,11 @@
 [workspace]
 members = [
     "bgust-common",
+    "bgustcli",
     "bgustscraper",
     "bgustcrawler",
     "bgustserver", "bgustengineer", "bgusttrainer",
-    "bgustflow", "bgustsimulator", "bgustforge",
+    "bgustflow", "bgustsimulator", "bgustforge", "bgustalgorithms",
 ]
 exclude = [
     "bgustdown",
