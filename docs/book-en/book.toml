@@ -1,0 +1,25 @@
+[book]
+title = "bgustecosystem"
+authors = ["B-GUST"]
+language = "en"
+src = "src/en"
+description = "Documentation of the bgustecosystem: local-first microservices, ML/DL pipelines, and Forge recipes (English edition)."
+
+[build]
+build-dir = "book/en"
+
+[output.html]
+git-repository-url = "https://github.com/bgust/bgustecosystem"
+edit-url-template = "https://github.com/bgust/bgustecosystem/edit/main/docs/book/src/{path}"
+mathjax-support = false
+no-section-label = false
+
+[output.html.fold]
+enable = true
+level = 1
+
+[output.html.playground]
+editable = false
+copyable = true
+copy-js = true
+line-numbers = true

@@ -337,5 +337,5 @@ decisions:
   - id: D009
     title: "Consolidación de Algoritmos y Aislamiento por Capas (bgustalgorithms vs bgusttrainer vs bgustsimulator)"
     date: "2026-08-02T11:53:00Z"
-    status: "PROPOSED"
-    description: "Separación estricta de responsabilidades: 1. bgustalgorithms como microservicio único para algoritmos puros no-neuronales (búsqueda, grafos, métricas vectoriales, regresiones clásicas, teoría de juegos Nash, Monte Carlo). 2. bgusttrainer aislado exclusivamente para modelos pesados y redes neuronales (BERT, Mamba, ISA, DQN). 3. bgustsimulator consumiendo bgustalgorithms para diagnósticos. 4. Integración de bgustalgorithms en bgustcli up, status y subcomandos CLI. Plan documentado en docs/plans/algorithm_consolidation_and_service_separation_plan.md."
+    status: "IMPLEMENTED"
+    description: "Separación estricta de responsabilidades completada en 4 fases (C038-C039): 1. bgustalgorithms contiene 12 algoritmos puros no-neuronales (BFS, DFS, Greedy, PriorityQueue, PageRank, HMM, LinearRegression, LogisticRegression, CosineSimilarity, SentimentLexicon, NashEquilibrium, MonteCarloRisk). 2. bgusttrainer aislado exclusivamente para modelos pesados y redes neuronales (BERT, Mamba, ISA, DQN). 3. bgustsimulator consumiendo bgustalgorithms. 4. Integrado bgustalgorithms en bgustcli up, status y subcomando bgustcli algorithms. Plan documentado en docs/plans/algorithm_consolidation_and_service_separation_plan.md."
