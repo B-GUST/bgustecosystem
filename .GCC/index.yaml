@@ -325,6 +325,13 @@ main
     branch: main
     date: "2026-08-02T13:17:00Z"
 
+  - id: C047
+    hash: HEAD
+    intent: "Auditoría del Ecosistema B-GUST y Propuesta del Microservicio de Enjambre Metacognitivo (bgustswarm)"
+    note: "Auditoría de puntos de mejora y propuesta técnica del 10º microservicio bgustswarm para clonación metacognitiva (Perfil Cognitivo de 5 dimensiones, DAG de 4 Agentes: Analista -> Estratega -> Creador -> Crítico, Compilador de Prompts y Motor de Calibración Shadow Run). Documentado en docs/plans/ecosystem_audit_and_metacognitive_agent_swarm_proposal.md."
+    branch: main
+    date: "2026-08-02T13:44:00Z"
+
 worktrees: []
 
 decisions:
@@ -375,13 +382,6 @@ decisions:
     date: "2026-08-02T00:00:00Z"
     status: "APPROVED"
     description: "Plan aprobado (C037). Visión: bgustecosystem como forja donde los algoritmos son piezas lego reutilizables para N proyectos y N organizaciones en simultáneo. GRUPO A — Microservicio bgustalgorithms (crate lib+bin, axum, utoipa /docs, puerto dinámico + auto-registro, auth multi-tenant JWT con client_id/project_id): A0 scaffold; A1 catálogo de algoritmos (trait Algorithm con metadata) GET /algorithms; A2 configs JSON/YAML en SurrealDB con scope (client_id, project_id, algorithm) + degradación memory-only; A3 núcleo puro (bfs, dfs, greedy_search, colas de prioridad Node+BinaryHeap+Reverse con PartialEq/Ord, PageRank power iteration, HMM forward/backward/Viterbi/Baum-Welch, MDP value/policy iteration, cosine_similarity, álgebra lineal faer/nalgebra feature-gated, rustfft, sprs, ode_solvers, argmin); A4 POST /algorithms/{name}/run + registro de invocaciones + target del catálogo de conectores de bgustserver. GRUPO B — bgustflow: B1 scheduler BinaryHeap por prioridad (reemplaza loop secuencial toposort), B2 ejecución paralela de ramas, B3 nodos Agent/LLM/Retrieval/Memory/subgraph (research langchainrust), B4 research. GRUPO C — bgustcrawler: C1 frontier BFS/DFS, C2 port gpt-crawler (sitemap, glob match, selectors, maxPagesToCrawl, exclusiones, salida markdown/JSON para RAG), C3 frontier con prioridad. GRUPO D — bgustreadimg: D1 research Unlimited-OCR (R-SWA KV constante, DeepEncoder 16x, MoE 3B/500M, parsing 32K one-shot), D2 decisión integración (conector forge vLLM/SGLang vs ONNX vs documentar). GRUPO E — Cuantización faseada (research unsloth): E1 research QLoRA/LoRA, E2 int8/int4 inferencia burn 0.14, E3 LoRA Mamba/BERT. GRUPO F — CPU multi-core (research colibri): F1 research jerarquía memoria/kernels AVX2/prefetch/pinning, F2 runtime BGUST_CPU_CORES (4) + core_affinity + rayon + backend CPU burn, F3 benchmark. GRUPO G — docs: G1 docs/research/<repo>.md por repo, G2 GCC. ORDEN DE FASES: 1) Fundamentos (A0-A4), 2) Scheduler flow (B1+C1), 3) CPU cores (F1-F3), 4) Orquestador (B4,B2,B3), 5) Crawler (C2,C3), 6) ML+ciencia (MDP, faer/nalgebra, rustfft, sprs, ode_solvers, argmin), 7) Cuantización (E1-E3), 8) OCR (D1,D2). Hardware objetivo: Ryzen 5 8645HS 6C/12T, RTX 4050 6GB VRAM, 14GB RAM. ML clásico prioriza PageRank+HMM antes que MDP. Cada fase termina con build limpio + tests + bgustcli status con el servicio registrado."
-
-  - id: C040
-    hash: HEAD
-    intent: "Research & Plan: Reverse Engineering de Unsloth y Colibri para Inferencia y Entrenamiento Optimizado"
-    note: "Análisis y plan de implementación en D010: derivación manual de gradientes para LoRA/QLoRA (Unsloth), fused kernels en Rust, offloading asíncrono a RAM de estados AdamW, y disk-streaming de expertos MoE vía mmap y SIMD AVX2 en CPU (Colibri). Equilibrio de hardware para Ryzen 5 8645HS, RTX 4050 6GB VRAM, 14GB RAM y NVMe SSD. Documentado en docs/plans/reverse_engineering_unsloth_colibri_analysis_and_plan.md y atribuido en CREDITS.md."
-    branch: main
-    date: "2026-08-02T12:26:00Z"
 
 worktrees: []
 
@@ -445,3 +445,9 @@ decisions:
     date: "2026-08-02T12:26:00Z"
     status: "APPROVED"
     description: "Análisis y estrategia de adopción de técnicas de Unsloth (manual backward pass, QLoRA 4-bit NF4, offloading asíncrono de optimizadores a RAM) y Colibri (disk-streaming MoE mmap, cuantización INT4, paralelización SIMD AVX2 en CPU). Implementación 100% nativa en Rust en bgusttrainer, bgustforge y bgustalgorithms. Atribución registrada en CREDITS.md. Plan en docs/plans/reverse_engineering_unsloth_colibri_analysis_and_plan.md."
+
+  - id: D011
+    title: "Microservicio de Enjambres Metacognitivos (bgustswarm) y Estrategia Interoperable de la Industria"
+    date: "2026-08-02T13:44:00Z"
+    status: "APPROVED"
+    description: "Aprobada la adición del 10º microservicio bgustswarm para operacionalizar la metacognición humana y clonación de patrones heurísticos en un DAG de 4 agentes especializados (Analista, Estratega, Creador, Crítico) con bucle de calibración por sombra y compatibilidad sin fricción con estándares de la industria (LangChain, AutoGen, CrewAI, MCP - Model Context Protocol). Plan documentado en docs/plans/ecosystem_audit_and_metacognitive_agent_swarm_proposal.md."
