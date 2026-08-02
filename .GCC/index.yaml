@@ -346,6 +346,13 @@ main
     branch: main
     date: "2026-08-02T15:20:00Z"
 
+  - id: C050
+    hash: HEAD
+    intent: "Fase 2: Enjambre DAG & Bucle Crítico de Reflexión (bgustswarm)"
+    note: "Implementado swarm.rs en bgustswarm con orquestacion del enjambre de 4 fases (Analista -> Estratega -> Creador -> Crítico) y evaluacion del filtro de calidad con parches automaticos. Test swarm_test pasado limpiamente."
+    branch: main
+    date: "2026-08-02T15:21:00Z"
+
 worktrees: []
 
 decisions:
