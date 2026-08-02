@@ -19,45 +19,61 @@ flowchart TD
     bgustcrawler -->|Descargas Distribuidas| bgustdown
     bgustdown -->|Procesamiento Visual/OCR| bgustreadimg
     bgustreadimg -->|Datasets Consolidados| bgusttrainer
-    bgusttrainer -->|Modelos Ajustados| bgustserver
+    bgusttrainer -->|Modelos Ajustados| bgustforge
+    bgustforge -->|Servicio de Inferencia| bgustserver
     
-    bgustserver -->|Inferencia / APIs / Tools| bgustflow
-    bgustflow -->|Orquestador de Agentes Stateful| bgustserver
+    bgustserver -->|Orquestación de Agentes Stateful| bgustflow
+    bgustflow -->|Lógica Analítica & Algoritmos| bgustalgorithms
+    bgustsimulator -->|Pruebas de Diagnóstico y Costos| bgustserver
     
-    bgustsimulator -->|Pruebas de Carga e Integridad| bgustserver
-    bgustengineer -->|Generación de Código Asistida| bgustflow
+    bgustcli[bgustcli Orchestrator] -->|Inicia / Administra| Ecosistema[Ecosistema Completo]
 ```
 
 ### 1. Ingesta y ETL Semántica
-*   **[bgustscraper](file:///home/august/code/bgustforge/bgustscraper):** Motor de scraping semántico avanzado que integra inteligencia de lenguaje local (SLM) para la validación ética y legal de términos de servicio y robots.txt antes de la extracción de información.
-*   **[bgustcrawler](file:///home/august/code/bgustforge/bgustcrawler):** Rastreador de red de alto rendimiento diseñado para descubrir y mapear dependencias y recursos de forma semántica.
-*   **[bgustdown](file:///home/august/code/bgustforge/bgustdown):** Gestor optimizado de descarga asíncrona de archivos y flujos de datos.
-*   **[bgustreadimg](file:///home/august/code/bgustforge/bgustreadimg):** Servicio de visión artificial y OCR estructurado para extraer información de documentos escaneados e imágenes de manera semántica.
+*   **[bgustscraper](file:///home/august/code/bgustecosystem/bgustscraper):** Motor de scraping semántico avanzado que integra inteligencia de lenguaje local para la validación ética y legal.
+*   **[bgustcrawler](file:///home/august/code/bgustecosystem/bgustcrawler):** Rastreador de red de alto rendimiento diseñado para descubrir y mapear dependencias y recursos.
+*   **[bgustdown](file:///home/august/code/bgustecosystem/bgustdown):** Gestor optimizado de descarga asíncrona de archivos y flujos de datos.
+*   **[bgustreadimg](file:///home/august/code/bgustecosystem/bgustreadimg):** Servicio de visión artificial y OCR estructurado para extraer información de documentos escaneados.
 
-### 2. Procesamiento y Orquestación de Agentes
-*   **[bgustflow](file:///home/august/code/bgustforge/bgustflow):** Orquestador de flujos de trabajo y agentes de IA autónomos. Utiliza grafos dirigidos orientados a estado (State Graphs) con almacenamiento de checkpoints persistentes en SurrealDB. Integra un servidor **Axum** para soportar comunicaciones asíncronas y eventos en tiempo real (SSE/WebSockets).
-*   **[bgustengineer](file:///home/august/code/bgustforge/bgustengineer):** Microservicio especializado en la generación automatizada de código y refactorización asistida por IA para acelerar desarrollos.
+### 2. Procesamiento, Algoritmos y Orquestación
+*   **[bgustalgorithms](file:///home/august/code/bgustecosystem/bgustalgorithms):** Microservicio dedicado que aloja 13 algoritmos analíticos puros no-neuronales (BFS, DFS, Greedy, PriorityQueue, PageRank, HMM Viterbi, Regresión Lineal/Logística, Coseno, Sentimiento Léxico, Nash, Monte Carlo, MoE Streamer).
+*   **[bgustflow](file:///home/august/code/bgustecosystem/bgustflow):** Orquestador de flujos de trabajo en grafos dirigidos orientados a estado (State Graphs) con ejecutor de prioridad `BinaryHeap`.
+*   **[bgustengineer](file:///home/august/code/bgustecosystem/bgustengineer):** Microservicio para generación automatizada de código y refactorización.
 
-### 3. Entrenamiento y Servicio (Serving)
-*   **[bgusttrainer](file:///home/august/code/bgustforge/bgusttrainer):** Módulo encargado de la preparación de conjuntos de datos (Dataset curation) y la orquestación del entrenamiento local, fine-tuning y optimización de modelos de lenguaje.
-*   **[bgustserver](file:///home/august/code/bgustforge/bgustserver):** API Gateway central y servidor de inferencia de baja latencia encargado de exponer los modelos de la forja y proveer un catálogo de herramientas (tools) del ecosistema.
-*   **[bgustsimulator](file:///home/august/code/bgustforge/bgustsimulator):** Entorno de pruebas de carga y simulación diseñado para estresar las APIs de inferencia y evaluar la resiliencia del ecosistema bajo demanda extrema.
+### 3. Entrenamiento, Forja y Servicio
+*   **[bgusttrainer](file:///home/august/code/bgustecosystem/bgusttrainer):** Módulo para Deep Learning (BERT, Mamba, ISA, DQN), fine-tuning con gradientes manuales QLoRA y offloading asíncrono a RAM de optimizadores.
+*   **[bgustforge](file:///home/august/code/bgustecosystem/bgustforge):** Forja de modelos, traductores isomórficos de embeddings y recetas de destilación.
+*   **[bgustserver](file:///home/august/code/bgustecosystem/bgustserver):** API Gateway central y servidor de inferencia de baja latencia con bus Redpanda/Kafka.
+*   **[bgustsimulator](file:///home/august/code/bgustecosystem/bgustsimulator):** Entorno de diagnóstico y estimación estocástica de costos de tokens.
+*   **[bgustcli](file:///home/august/code/bgustecosystem/bgustcli):** Orquestador CLI interactivo (`bgustcli up --interactive`, `bgustcli status`, `bgustcli qlora`, `bgustcli moe-stream`).
 
 ---
 
 ## ⚙️ Principios de Diseño
 
 1.  **Independencia de Servicios:** Ningún servicio está atado de manera rígida a otro. Cada componente cuenta con sus propios contratos de API expuestos vía HTTP/gRPC.
-2.  **Eficiencia y Rendimiento Local:** La mayoría de los servicios de procesamiento y servicio están escritos en **Rust**, garantizando la mínima huella de memoria y latencias ultrabajas en entornos autohospedados.
-3.  **Transparencia Legal e Integridad:** Los procesos de ingesta incorporan validación por IA para asegurar que las políticas de cumplimiento sean respetadas de origen.
+2.  **Eficiencia y Rendimiento Local:** Todo el núcleo está escrito en **Rust**, garantizando la mínima huella de memoria y latencias ultrabajas en entornos autohospedados.
+3.  **Transparencia Legal e Integridad:** Los procesos de ingesta incorporan validación para asegurar que las políticas de cumplimiento sean respetadas de origen.
 
 ---
 
-## 🛠️ Desarrollo Local
+## 🛠️ Desarrollo Local y Despliegue con CLI
 
-Este repositorio principal actúa como el paraguas organizativo y de desarrollo para el espacio de trabajo local (Workspace de Cargo). Los repositorios individuales de cada microservicio se mantienen de forma independiente para facilitar despliegues modulares en producción.
+Este repositorio principal actúa como el paraguas organizativo y de desarrollo para el espacio de trabajo local (Workspace de Cargo).
 
-Para levantar el entorno completo de forma orquestada, consulta el archivo [docker-compose.yml](file:///home/august/code/bgustecosystem/docker-compose.yml) y el script de monitoreo [forge-monitor.sh](file:///home/august/code/bgustecosystem/forge-monitor.sh).
+```bash
+# Compilar todo el ecosistema
+cargo build --release
+
+# Despliegue interactivo con selección de microservicios
+./target/release/bgustcli up --interactive
+
+# Despliegue unificado completo
+./target/release/bgustcli up
+
+# Verificación de salud y endpoints
+./target/release/bgustcli status
+```
 
 ---
 

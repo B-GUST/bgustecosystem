@@ -1,6 +1,6 @@
 # Créditos y Atribuciones 📜
 
-Este proyecto es posible gracias a la increíble comunidad de código abierto. A continuación se detallan las principales bibliotecas, herramientas y modelos utilizados en `bgustscraper`.
+Este proyecto es posible gracias a la increíble comunidad de código abierto. A continuación se detallan las principales bibliotecas, herramientas y modelos utilizados en `bgustecosystem`.
 
 ## 🦀 Ecosistema Rust
 
