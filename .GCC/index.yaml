@@ -311,6 +311,13 @@ main
     branch: main
     date: "2026-08-02T12:57:00Z"
 
+  - id: C045
+    hash: HEAD
+    intent: "Fase 5: Tests E2E y Documentación Completa en mdBook"
+    note: "Actualizada prueba e2e.rs en bgustcli para incluir los pasos 4/6 (QLoRA manual autograd Unsloth y MoE Stream Colibri). Creados capitulos de documentacion algorithms_optimization.md en mdBook bilingue (EN/ES) y generado con scripts/build-docs.sh. Verificacion workspace limpia."
+    branch: main
+    date: "2026-08-02T13:02:00Z"
+
 worktrees: []
 
 decisions:

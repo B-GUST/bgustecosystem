@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2b8a3459.js";
+            window.path_to_searchindex_js = "searchindex-c5721ef4.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-fc15dfc6.js"></script>
+        <script src="toc-144da79d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -289,6 +289,48 @@ new <code>ForgedBackbone</code> traits.</p>
 </ul>
 <h2 id="bgustscraper--bgustcrawler--bgustengineer--bgusttrainer"><a class="header" href="#bgustscraper--bgustcrawler--bgustengineer--bgusttrainer">bgustscraper / bgustcrawler / bgustengineer / bgusttrainer</a></h2>
 <p>Ingestion, ETL, training, and serving are unchanged; their OpenAPI was added in S1.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="algorithm-consolidation--efficient-traininginference"><a class="header" href="#algorithm-consolidation--efficient-traininginference">Algorithm Consolidation &amp; Efficient Training/Inference</a></h1>
+<p>This chapter documents the latest architectural updates in <strong><code>bgustecosystem</code></strong>, focusing on microservice consolidation and the integration of hardware optimization techniques inspired by <strong>Unsloth</strong> and <strong>Colibri</strong>.</p>
+<hr>
+<h2 id="1-layered-separation--consolidation-bgustalgorithms"><a class="header" href="#1-layered-separation--consolidation-bgustalgorithms">1. Layered Separation &amp; Consolidation (<code>bgustalgorithms</code>)</a></h2>
+<p>To enforce a strict hexagonal design and clean separation of concerns:</p>
+<ul>
+<li><strong><code>bgustalgorithms</code></strong>: Dedicated microservice hosting <strong>13 pure, non-neural algorithms</strong> (BFS, DFS, Greedy Search, Priority Queue, PageRank, HMM Viterbi, Linear Regression, Logistic Regression, Cosine Similarity, Lexicon Sentiment, Nash Equilibrium, Monte Carlo Risk, and MoE Expert Disk-Streaming).</li>
+<li><strong><code>bgusttrainer</code></strong>: Isolated exclusively for heavy <strong>Deep Learning</strong> models and neural architectures (BERT, Mamba, ISA, DQN).</li>
+<li><strong><code>bgustsimulator</code></strong>: Diagnostic microservice consuming <code>bgustalgorithms</code> via REST API.</li>
+</ul>
+<hr>
+<h2 id="2-low-resource-inference--fine-tuning-unsloth--colibri"><a class="header" href="#2-low-resource-inference--fine-tuning-unsloth--colibri">2. Low-Resource Inference &amp; Fine-Tuning (Unsloth &amp; Colibri)</a></h2>
+<h3 id="manual-autograd-derivation-unsloth"><a class="header" href="#manual-autograd-derivation-unsloth"><strong>Manual Autograd Derivation (Unsloth)</strong></a></h3>
+<ul>
+<li>Instead of relying on heavy autograd graph generation, <code>bgusttrainer::qlora_manual_autograd</code> analytically derives gradients for LoRA low-rank adapter matrices $A$ and $B$.</li>
+<li>Freezes the base model in 4-bit NF4, enabling local fine-tuning under <strong>100MB VRAM overhead</strong>.</li>
+</ul>
+<h3 id="paged-optimizer-ram-offloading"><a class="header" href="#paged-optimizer-ram-offloading"><strong>Paged Optimizer (RAM Offloading)</strong></a></h3>
+<ul>
+<li>AdamW momentum state vectors ($m$ and $v$) are offloaded asynchronously into 14GB system CPU RAM, freeing VRAM for longer sequence lengths.</li>
+</ul>
+<h3 id="moe-disk-streaming-colibri"><a class="header" href="#moe-disk-streaming-colibri"><strong>MoE Disk-Streaming (Colibri)</strong></a></h3>
+<ul>
+<li>Implemented in <code>bgustalgorithms::moe_expert_streamer</code>: memory-maps (<code>mmap2</code>) quantized 4-bit expert weights from NVMe SSD storage.</li>
+<li>Softmax router selects $Top-K$ experts and executes parallel SIMD matmuls on the AMD Ryzen 5 8645HS CPU using <code>rayon</code>.</li>
+</ul>
+<hr>
+<h2 id="3-cli-orchestration-bgustcli"><a class="header" href="#3-cli-orchestration-bgustcli">3. CLI Orchestration (<code>bgustcli</code>)</a></h2>
+<p>Subcommands available in <code>bgustcli</code>:</p>
+<pre><code class="language-bash"># Lift stack daemons
+bgustcli up
+
+# Run low-resource QLoRA step
+bgustcli qlora --rank 2 --alpha 16.0 --lr 0.05
+
+# Run MoE disk-streaming inference
+bgustcli moe-stream --experts 8 --top-k 2
+
+# Run full E2E demo pipeline
+bgustcli e2e
+</code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="forge-recipes"><a class="header" href="#forge-recipes">Forge Recipes</a></h1>
 <p>Forge is the <strong>recipe language</strong> for assembling ML/DL backbones. It is implemented in
