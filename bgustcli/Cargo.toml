@@ -6,6 +6,7 @@ description = "CLI to orchestrate the bgustecosystem microservices: up, status, 
 
 [dependencies]
 bgust-common = { path = "../bgust-common" }
+bgustrainer = { path = "../bgusttrainer" }
 tokio = { version = "1.36", features = ["full"] }
 anyhow = "1.0"
 clap = { version = "4", features = ["derive"] }

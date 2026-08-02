@@ -304,6 +304,13 @@ main
     branch: main
     date: "2026-08-02T12:54:00Z"
 
+  - id: C044
+    hash: HEAD
+    intent: "Fase 4: Integración CLI de QLoRA y MoE Disk-Streaming (bgustcli)"
+    note: "Agregados subcomandos bgustcli qlora (manual autograd Unsloth) y bgustcli moe-stream (disk-streaming Colibri) a main.rs y api.rs con integracion completa en bgustcli. Pruebas pasaron limpiamente."
+    branch: main
+    date: "2026-08-02T12:57:00Z"
+
 worktrees: []
 
 decisions:
