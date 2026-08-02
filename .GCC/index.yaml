@@ -334,8 +334,72 @@ decisions:
     status: "APPROVED"
     description: "Plan aprobado (C037). Visión: bgustecosystem como forja donde los algoritmos son piezas lego reutilizables para N proyectos y N organizaciones en simultáneo. GRUPO A — Microservicio bgustalgorithms (crate lib+bin, axum, utoipa /docs, puerto dinámico + auto-registro, auth multi-tenant JWT con client_id/project_id): A0 scaffold; A1 catálogo de algoritmos (trait Algorithm con metadata) GET /algorithms; A2 configs JSON/YAML en SurrealDB con scope (client_id, project_id, algorithm) + degradación memory-only; A3 núcleo puro (bfs, dfs, greedy_search, colas de prioridad Node+BinaryHeap+Reverse con PartialEq/Ord, PageRank power iteration, HMM forward/backward/Viterbi/Baum-Welch, MDP value/policy iteration, cosine_similarity, álgebra lineal faer/nalgebra feature-gated, rustfft, sprs, ode_solvers, argmin); A4 POST /algorithms/{name}/run + registro de invocaciones + target del catálogo de conectores de bgustserver. GRUPO B — bgustflow: B1 scheduler BinaryHeap por prioridad (reemplaza loop secuencial toposort), B2 ejecución paralela de ramas, B3 nodos Agent/LLM/Retrieval/Memory/subgraph (research langchainrust), B4 research. GRUPO C — bgustcrawler: C1 frontier BFS/DFS, C2 port gpt-crawler (sitemap, glob match, selectors, maxPagesToCrawl, exclusiones, salida markdown/JSON para RAG), C3 frontier con prioridad. GRUPO D — bgustreadimg: D1 research Unlimited-OCR (R-SWA KV constante, DeepEncoder 16x, MoE 3B/500M, parsing 32K one-shot), D2 decisión integración (conector forge vLLM/SGLang vs ONNX vs documentar). GRUPO E — Cuantización faseada (research unsloth): E1 research QLoRA/LoRA, E2 int8/int4 inferencia burn 0.14, E3 LoRA Mamba/BERT. GRUPO F — CPU multi-core (research colibri): F1 research jerarquía memoria/kernels AVX2/prefetch/pinning, F2 runtime BGUST_CPU_CORES (4) + core_affinity + rayon + backend CPU burn, F3 benchmark. GRUPO G — docs: G1 docs/research/<repo>.md por repo, G2 GCC. ORDEN DE FASES: 1) Fundamentos (A0-A4), 2) Scheduler flow (B1+C1), 3) CPU cores (F1-F3), 4) Orquestador (B4,B2,B3), 5) Crawler (C2,C3), 6) ML+ciencia (MDP, faer/nalgebra, rustfft, sprs, ode_solvers, argmin), 7) Cuantización (E1-E3), 8) OCR (D1,D2). Hardware objetivo: Ryzen 5 8645HS 6C/12T, RTX 4050 6GB VRAM, 14GB RAM. ML clásico prioriza PageRank+HMM antes que MDP. Cada fase termina con build limpio + tests + bgustcli status con el servicio registrado."
 
+  - id: C040
+    hash: HEAD
+    intent: "Research & Plan: Reverse Engineering de Unsloth y Colibri para Inferencia y Entrenamiento Optimizado"
+    note: "Análisis y plan de implementación en D010: derivación manual de gradientes para LoRA/QLoRA (Unsloth), fused kernels en Rust, offloading asíncrono a RAM de estados AdamW, y disk-streaming de expertos MoE vía mmap y SIMD AVX2 en CPU (Colibri). Equilibrio de hardware para Ryzen 5 8645HS, RTX 4050 6GB VRAM, 14GB RAM y NVMe SSD. Documentado en docs/plans/reverse_engineering_unsloth_colibri_analysis_and_plan.md y atribuido en CREDITS.md."
+    branch: main
+    date: "2026-08-02T12:26:00Z"
+
+worktrees: []
+
+decisions:
+  - id: D001
+    title: "Ecosistema de Ingesta Autónoma y Sincronía MLOps"
+    date: "2026-06-03T12:28:56Z"
+    status: "APPROVED"
+    description: "1. Redefinir bgustcrawler como orquestador de ingesta distribuido y programado guiado por Kafka. 2. Integrar bgustdown y bgustscraper como librerías core dentro de bgustcrawler. 3. Priorizar la robustización y optimización de ingesta y ETL antes del entrenamiento de modelos."
+
+  - id: D002
+    title: "Servicio de Simulación y Diagnóstico bgustsimulator"
+    date: "2026-06-03T20:10:00Z"
+    status: "IMPLEMENTED"
+    description: "Evaluación de un simulador Monte Carlo / Nash como servicio de diagnóstico previo a la ingesta (bgustsimulator) para validar casos, predecir costos de tokens y tasas de éxito de binarización sin interferir en el pipeline de producción."
+
+  - id: D003
+    title: "Arquitectura Estricta 100% Local, Microservicios Autónomos y Rust-First"
+    date: "2026-06-04T00:15:00Z"
+    status: "APPROVED"
+    description: "1. Aislamiento físico de modelos en carpetas 'models/' por cada microservicio. 2. Ejecución 100% local (offline-first) sin APIs externas ni descargas de modelos en runtime. 3. Rust como lenguaje principal. 4. Optimización extrema de memoria (prohibido incorporar SDKs masivos tipo S3/PyTorch si existen alternativas como ort/candle). *Ninguna nueva implementación puede quebrantar estas 4 premisas.*"
+
+  - id: D004
+    title: "Seguridad y Delivery de Inferencia en Rust con Dioxus Desktop"
+    date: "2026-06-04T06:00:00Z"
+    status: "APPROVED"
+    description: "1. Crear consola de administración bgustui en Rust utilizando Dioxus 0.5 (Desktop/Webview). 2. Integrar panel criptográfico para depurar encriptación AES-256-GCM y tokenización de JWT en bgustserver. 3. Soportar monitoreo local de reglas de ingesta, health status y entrenamiento sin intermediarios web."
+
+  - id: D005
+    title: "Arquitectura Modular de 'Forja' para Entrenamiento e Inferencia Híbrida"
+    date: "2026-06-11T03:41:00Z"
+    status: "IMPLEMENTED"
+    description: "Refactorización de bgusttrainer a una arquitectura atómica que permita la destilación Transformer-to-SSM, híbridos secuenciales (BERT+Mamba) y traductores isomórficos de embeddings (Procrustes, K-Means, Decision Trees) gestionados por recetas en SurrealDB."
+
+  - id: D006
+    title: "Plan Consolidado de Seguridad, OpenAPI y Documentación"
+    date: "2026-07-28T00:00:00Z"
+    status: "APPROVED"
+    description: "Plan integral en 9 fases: S0 (seguridad y gobernanza — secrets a env, paths configurables, hardening .gitignore, CORS/TLS), S1 (OpenAPI/Swagger con utoipa en todos los servicios), Fase 0 (brechas bgustserver), Fase 1 (bgustsimulator D002), Fase 2 (bgustflow DAG), Fase 3 (ForgedBackbone trait), Fase 4 (Forge D005), Fase 5 (conectores + UI), S2 (mdBook bilingüe EN/ES + Rustdoc). Cada fase incluye utoipa desde el diseño. Creado crate bgust-common como Pre-Fase. Estado 2026-08-02: S0, S1 y Fase 0-6 implementadas y commitadas (ver C035); S2 con build script commitado (C034) y libros mdBook generados solo en local; brechas complejas diferidas a D007."
+
+  - id: D007
+    title: "Brechas complejas diferidas a COMING_SOON"
+    date: "2026-08-02T00:00:00Z"
+    status: "DEFERRED/COMING_SOON"
+    description: "La demo E2E funciona con 100% local sin modelos pesados; estos elementos quedan marcados como trabajo futuro, no bloqueantes: (1) bgustui desktop con Dioxus (D004) — pendiente de empaquetar como binario de consola; (2) Intention Router BERT en agent/ — requiere entrenamiento; (3) StorageAction en el DAG de bgustflow; (4) adaptadores de embeddings (Procrustes/K-Means/Decision Trees) de la Forge; (5) destilación Transformer-to-SSM (Mamba/ISA); (6) recetas SurrealDB para la Forge; (7) carga/exportación real de safetensors; (8) envío real de SMTP en send_report (hoy stub log); (9) publicación de Rustdoc en el mdBook. Lo marcado como 'coming soon' no debe bloquear nuevas integraciones."
+
+  - id: D008
+    title: "Forja de Algoritmos y Capacidades — plan de investigación e implementación"
+    date: "2026-08-02T00:00:00Z"
+    status: "APPROVED"
+    description: "Plan aprobado (C037). Visión: bgustecosystem como forja donde los algoritmos son piezas lego reutilizables para N proyectos y N organizaciones en simultáneo. GRUPO A — Microservicio bgustalgorithms (crate lib+bin, axum, utoipa /docs, puerto dinámico + auto-registro, auth multi-tenant JWT con client_id/project_id): A0 scaffold; A1 catálogo de algoritmos (trait Algorithm con metadata) GET /algorithms; A2 configs JSON/YAML en SurrealDB con scope (client_id, project_id, algorithm) + degradación memory-only; A3 núcleo puro (bfs, dfs, greedy_search, colas de prioridad Node+BinaryHeap+Reverse con PartialEq/Ord, PageRank power iteration, HMM forward/backward/Viterbi/Baum-Welch, MDP value/policy iteration, cosine_similarity, álgebra lineal faer/nalgebra feature-gated, rustfft, sprs, ode_solvers, argmin); A4 POST /algorithms/{name}/run + registro de invocaciones + target del catálogo de conectores de bgustserver. GRUPO B — bgustflow: B1 scheduler BinaryHeap por prioridad (reemplaza loop secuencial toposort), B2 ejecución paralela de ramas, B3 nodos Agent/LLM/Retrieval/Memory/subgraph (research langchainrust), B4 research. GRUPO C — bgustcrawler: C1 frontier BFS/DFS, C2 port gpt-crawler (sitemap, glob match, selectors, maxPagesToCrawl, exclusiones, salida markdown/JSON para RAG), C3 frontier con prioridad. GRUPO D — bgustreadimg: D1 research Unlimited-OCR (R-SWA KV constante, DeepEncoder 16x, MoE 3B/500M, parsing 32K one-shot), D2 decisión integración (conector forge vLLM/SGLang vs ONNX vs documentar). GRUPO E — Cuantización faseada (research unsloth): E1 research QLoRA/LoRA, E2 int8/int4 inferencia burn 0.14, E3 LoRA Mamba/BERT. GRUPO F — CPU multi-core (research colibri): F1 research jerarquía memoria/kernels AVX2/prefetch/pinning, F2 runtime BGUST_CPU_CORES (4) + core_affinity + rayon + backend CPU burn, F3 benchmark. GRUPO G — docs: G1 docs/research/<repo>.md por repo, G2 GCC. ORDEN DE FASES: 1) Fundamentos (A0-A4), 2) Scheduler flow (B1+C1), 3) CPU cores (F1-F3), 4) Orquestador (B4,B2,B3), 5) Crawler (C2,C3), 6) ML+ciencia (MDP, faer/nalgebra, rustfft, sprs, ode_solvers, argmin), 7) Cuantización (E1-E3), 8) OCR (D1,D2). Hardware objetivo: Ryzen 5 8645HS 6C/12T, RTX 4050 6GB VRAM, 14GB RAM. ML clásico prioriza PageRank+HMM antes que MDP. Cada fase termina con build limpio + tests + bgustcli status con el servicio registrado."
+
   - id: D009
     title: "Consolidación de Algoritmos y Aislamiento por Capas (bgustalgorithms vs bgusttrainer vs bgustsimulator)"
     date: "2026-08-02T11:53:00Z"
     status: "IMPLEMENTED"
     description: "Separación estricta de responsabilidades completada en 4 fases (C038-C039): 1. bgustalgorithms contiene 12 algoritmos puros no-neuronales (BFS, DFS, Greedy, PriorityQueue, PageRank, HMM, LinearRegression, LogisticRegression, CosineSimilarity, SentimentLexicon, NashEquilibrium, MonteCarloRisk). 2. bgusttrainer aislado exclusivamente para modelos pesados y redes neuronales (BERT, Mamba, ISA, DQN). 3. bgustsimulator consumiendo bgustalgorithms. 4. Integrado bgustalgorithms en bgustcli up, status y subcomando bgustcli algorithms. Plan documentado en docs/plans/algorithm_consolidation_and_service_separation_plan.md."
+
+  - id: D010
+    title: "Ingeniería Inversa de Unsloth & Colibri para Inferencia y Entrenamiento en Hardware Limitado"
+    date: "2026-08-02T12:26:00Z"
+    status: "APPROVED"
+    description: "Análisis y estrategia de adopción de técnicas de Unsloth (manual backward pass, QLoRA 4-bit NF4, offloading asíncrono de optimizadores a RAM) y Colibri (disk-streaming MoE mmap, cuantización INT4, paralelización SIMD AVX2 en CPU). Implementación 100% nativa en Rust en bgusttrainer, bgustforge y bgustalgorithms. Atribución registrada en CREDITS.md. Plan en docs/plans/reverse_engineering_unsloth_colibri_analysis_and_plan.md."

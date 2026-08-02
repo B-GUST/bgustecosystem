@@ -31,6 +31,11 @@ Este proyecto es posible gracias a la increíble comunidad de código abierto. A
 -   **[Gemini CLI](https://github.com/google/gemini-cli):** Agente de IA utilizado para la orquestación del desarrollo y diseño de este proyecto.
 -   **[GCC (Git Context Controller)](https://github.com/aiyou-invest/gcc):** Herramienta de gestión de memoria y contexto para el desarrollo asistido por IA.
 
+## 🚀 Arquitectura y Tácticas de Inferencia / Entrenamiento Eficiente
+
+-   **[Unsloth AI](https://github.com/unslothai/unsloth):** Inspiración técnica para el diseño de derivaciones manuales de gradientes (*manual backward pass*), optimización de memoria QLoRA 4-bit (NF4) y offloading asíncrono de estados del optimizador AdamW hacia la memoria RAM.
+-   **[Colibri (JustVugg/colibri)](https://github.com/JustVugg/colibri):** Concepto arquitectónico para la inferencia de modelos gigantes Mixture-of-Experts (MoE) mediante *disk-streaming* de expertos desde discos NVMe SSD utilizando `mmap` y optimizaciones SIMD AVX2.
+
 ---
 
 Agradecemos a todos los mantenedores y contribuidores de estas tecnologías por proporcionar las bases de este ecosistema.
