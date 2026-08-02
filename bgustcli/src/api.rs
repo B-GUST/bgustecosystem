@@ -314,3 +314,29 @@ pub async fn moe_stream(experts: usize, top_k: usize) -> Result<()> {
     println!("{}", serde_json::to_string_pretty(&body).unwrap_or_default());
     Ok(())
 }
+
+pub async fn swarm(profile: &str, task_id: &str, problem: Option<&str>) -> Result<()> {
+    let registry = store();
+    let base = resolve(&registry, "bgustswarm", 5006);
+    let client = http_client().await;
+
+    let problem_statement = problem.unwrap_or("Model metacognitive heuristics for decoupled agent swarm architecture");
+    println!("→ Running Metacognitive Swarm Task (Profile={profile}, TaskID={task_id})");
+
+    let payload = json!({
+        "task_id": task_id,
+        "problem_statement": problem_statement
+    });
+
+    let url = format!("{base}/swarm/run");
+    println!("→ POST {url}");
+    let resp = client
+        .post(&url)
+        .json(&payload)
+        .send()
+        .await
+        .context("calling bgustswarm /swarm/run (is it up? run `bgustcli up`)")?;
+    let body: Value = resp.json().await.unwrap_or_else(|_| Value::Null);
+    println!("{}", serde_json::to_string_pretty(&body).unwrap_or_default());
+    Ok(())
+}

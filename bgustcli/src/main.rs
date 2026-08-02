@@ -85,6 +85,15 @@ enum Command {
         #[arg(long, default_value_t = 2)]
         top_k: usize,
     },
+    /// Run Metacognitive Swarm task execution
+    Swarm {
+        #[arg(long, default_value = "august_heuristics")]
+        profile: String,
+        #[arg(long, default_value = "task_001")]
+        task_id: String,
+        #[arg(long)]
+        problem: Option<String>,
+    },
     /// Stop all daemons started by `bgustcli up`
     Stop,
     /// Manage the session master key and encrypted files
@@ -109,6 +118,7 @@ async fn main() -> Result<()> {
         Command::Algorithms { name, run, payload } => api::algorithms(name.as_deref(), run, payload.as_deref()).await,
         Command::Qlora { rank, alpha, lr } => api::qlora(rank, alpha, lr).await,
         Command::MoeStream { experts, top_k } => api::moe_stream(experts, top_k).await,
+        Command::Swarm { profile, task_id, problem } => api::swarm(&profile, &task_id, problem.as_deref()).await,
         Command::Simulate {
             iterations,
             success_rate,

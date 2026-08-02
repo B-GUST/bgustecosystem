@@ -14,11 +14,12 @@ pub async fn run_interactive() -> Result<()> {
         "bgustserver",
         "bgustflow",
         "bgustforge",
+        "bgustswarm",
         "bgustscraper",
     ];
 
     println!("🤖 Selecciona los microservicios que deseas levantar:");
-    let defaults = vec![true, true, true, true, true, true];
+    let defaults = vec![true, true, true, true, true, true, true];
     let selections = MultiSelect::with_theme(&ColorfulTheme::default())
         .with_prompt("Presiona ESPACIO para seleccionar/deseleccionar y ENTER para confirmar")
         .items(&all_names)
@@ -36,6 +37,7 @@ pub async fn run() -> Result<()> {
         "bgustserver".to_string(),
         "bgustflow".to_string(),
         "bgustforge".to_string(),
+        "bgustswarm".to_string(),
         "bgustscraper".to_string(),
     ]).await
 }
@@ -113,6 +115,12 @@ pub async fn run_selective(services: Vec<String>) -> Result<()> {
         DaemonSpec {
             name: "bgustforge",
             bin: "./target/debug/bgustforge",
+            args: &[],
+            env: env.clone(),
+        },
+        DaemonSpec {
+            name: "bgustswarm",
+            bin: "./target/debug/bgustswarm",
             args: &[],
             env: env.clone(),
         },
