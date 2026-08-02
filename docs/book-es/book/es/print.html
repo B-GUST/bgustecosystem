@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-c3889007.js";
+            window.path_to_searchindex_js = "searchindex-e991d70c.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-f8b5821d.js"></script>
+        <script src="toc-d2d27600.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -290,6 +290,48 @@ los nuevos traits <code>ForgedBackbone</code>.</p>
 </ul>
 <h2 id="bgustscraper--bgustcrawler--bgustengineer--bgusttrainer"><a class="header" href="#bgustscraper--bgustcrawler--bgustengineer--bgusttrainer">bgustscraper / bgustcrawler / bgustengineer / bgusttrainer</a></h2>
 <p>Ingesta, ETL, entrenamiento y serving se mantienen sin cambios; su OpenAPI se añadió en S1.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="consolidación-de-algoritmos-y-optimización-de-inferenciaentrenamiento"><a class="header" href="#consolidación-de-algoritmos-y-optimización-de-inferenciaentrenamiento">Consolidación de Algoritmos y Optimización de Inferencia/Entrenamiento</a></h1>
+<p>Este capítulo documenta las actualizaciones arquitectónicas más recientes en <strong><code>bgustecosystem</code></strong>, enfocadas en la consolidación de microservicios y la integración de técnicas avanzadas de optimización de hardware inspiradas en <strong>Unsloth</strong> y <strong>Colibri</strong>.</p>
+<hr>
+<h2 id="1-separación-por-capas-y-consolidación-bgustalgorithms"><a class="header" href="#1-separación-por-capas-y-consolidación-bgustalgorithms">1. Separación por Capas y Consolidación (<code>bgustalgorithms</code>)</a></h2>
+<p>Para mantener un diseño hexagonal estricto y un código modular por capas:</p>
+<ul>
+<li><strong><code>bgustalgorithms</code></strong>: Microservicio dedicado que aloja <strong>13 algoritmos puros y analíticos no-neuronales</strong> (BFS, DFS, Greedy Search, Priority Queue, PageRank, HMM Viterbi, Regresión Lineal, Regresión Logística, Similitud de Coseno, Sentimiento por Lexicón, Equilibrio de Nash, Simulación Monte Carlo y MoE Expert Disk-Streaming).</li>
+<li><strong><code>bgusttrainer</code></strong>: Aislado exclusivamente para modelos pesados y arquitecturas de <strong>Deep Learning</strong> (BERT, Mamba, ISA, DQN).</li>
+<li><strong><code>bgustsimulator</code></strong>: Servicio de diagnóstico que consume <code>bgustalgorithms</code> mediante API/REST.</li>
+</ul>
+<hr>
+<h2 id="2-inferencia-y-entrenamiento-eficiente-unsloth--colibri"><a class="header" href="#2-inferencia-y-entrenamiento-eficiente-unsloth--colibri">2. Inferencia y Entrenamiento Eficiente (Unsloth &amp; Colibri)</a></h2>
+<h3 id="derivación-manual-de-gradientes-unsloth"><a class="header" href="#derivación-manual-de-gradientes-unsloth"><strong>Derivación Manual de Gradientes (Unsloth)</strong></a></h3>
+<ul>
+<li>En lugar de depender de autograd generativo de grafos pesados, <code>bgusttrainer::qlora_manual_autograd</code> deriva matemáticamente a mano los gradientes analíticos para los adaptadores de bajo rango $A$ y $B$ de LoRA.</li>
+<li>Mantiene congelado el modelo base en 4 bits (NF4), logrando entrenamientos locales con menos de <strong>100MB de overhead de VRAM</strong>.</li>
+</ul>
+<h3 id="paged-optimizer-offloading-a-ram"><a class="header" href="#paged-optimizer-offloading-a-ram"><strong>Paged Optimizer (Offloading a RAM)</strong></a></h3>
+<ul>
+<li>Los vectores de momentos de AdamW ($m$ y $v$) se almacenan de forma asíncrona en la memoria RAM del sistema (14GB), liberando espacio crítico en los 6GB de VRAM de la GPU para procesar secuencias de contexto más largas.</li>
+</ul>
+<h3 id="moe-disk-streaming-colibri"><a class="header" href="#moe-disk-streaming-colibri"><strong>MoE Disk-Streaming (Colibri)</strong></a></h3>
+<ul>
+<li>Implementado en <code>bgustalgorithms::moe_expert_streamer</code>: realiza un mapeo en memoria (<code>mmap2</code>) del archivo de pesos en el disco NVMe SSD.</li>
+<li>El router Softmax selecciona el $Top-K$ de expertos y realiza la multiplicación matricial en paralelo utilizando la CPU AMD Ryzen 5 8645HS acelerada con instrucciones SIMD vía <code>rayon</code>.</li>
+</ul>
+<hr>
+<h2 id="3-integración-en-cli-bgustcli"><a class="header" href="#3-integración-en-cli-bgustcli">3. Integración en CLI (<code>bgustcli</code>)</a></h2>
+<p>El CLI del ecosistema ofrece comandos nativos para ejecutar estas capacidades:</p>
+<pre><code class="language-bash"># Iniciar infraestructura
+bgustcli up
+
+# Ejecutar paso de entrenamiento QLoRA local
+bgustcli qlora --rank 2 --alpha 16.0 --lr 0.05
+
+# Inferencia por disk-streaming MoE
+bgustcli moe-stream --experts 8 --top-k 2
+
+# Ejecutar demo E2E completa
+bgustcli e2e
+</code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="recetas-forge"><a class="header" href="#recetas-forge">Recetas Forge</a></h1>
 <p>Forge es el <strong>lenguaje de recetas</strong> para ensamblar backbones de ML/DL. Está implementado en

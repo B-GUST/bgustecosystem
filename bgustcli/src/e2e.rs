@@ -20,15 +20,20 @@ pub async fn run() -> Result<()> {
     api::status().await?;
 
     // 3. Monte Carlo simulation.
-    println!("\n[3/5] Monte Carlo simulation...");
+    println!("\n[3/6] Monte Carlo simulation...");
     api::simulate(1000, 0.72, 0.002, 150).await?;
 
-    // 4. Legal pipeline flow (ForgeModelNode is simulated, no heavy model).
-    println!("\n[4/5] Legal processing pipeline...");
+    // 4. Unsloth QLoRA manual autograd & Colibri MoE Stream.
+    println!("\n[4/6] Low-resource QLoRA step & MoE Disk Streaming...");
+    api::qlora(2, 16.0, 0.05).await?;
+    api::moe_stream(8, 2).await?;
+
+    // 5. Legal pipeline flow (ForgeModelNode is simulated, no heavy model).
+    println!("\n[5/6] Legal processing pipeline...");
     api::flow("legal_processing_pipeline", true).await?;
 
-    // 5. Final status.
-    println!("\n[5/5] Final status...");
+    // 6. Final status.
+    println!("\n[6/6] Final status...");
     api::status().await?;
 
     println!();
