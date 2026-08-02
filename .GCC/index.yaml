@@ -360,6 +360,13 @@ main
     branch: main
     date: "2026-08-02T15:22:00Z"
 
+  - id: C052
+    hash: HEAD
+    intent: "Fase 4: Integración CLI (bgustcli) y Registro de Demonios (bgustswarm)"
+    note: "Registrado bgustswarm en up.rs para despliegue unificado e interactivo. Añadido subcomando bgustcli swarm en main.rs y api.rs para ejecucion de enjambres metacognitivos. Pruebas de bgustcli pasaron limpiamente."
+    branch: main
+    date: "2026-08-02T15:23:00Z"
+
 worktrees: []
 
 decisions:
