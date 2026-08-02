@@ -290,6 +290,13 @@ main
     branch: main
     date: "2026-08-02T12:43:00Z"
 
+  - id: C042
+    hash: HEAD
+    intent: "Fase 2: Autograd Manual y Gradientes de Adaptadores LoRA/QLoRA (bgusttrainer)"
+    note: "Implementado qlora_manual_autograd.rs en bgusttrainer inspirado en Unsloth: derivación analítica manual de gradientes para matrices de adaptadores A y B con congelamiento del modelo base en 4 bits. Pruebas unitarias qlora_test pasaron limpiamente."
+    branch: main
+    date: "2026-08-02T12:50:00Z"
+
 worktrees: []
 
 decisions:
