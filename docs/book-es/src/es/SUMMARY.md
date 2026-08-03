@@ -8,5 +8,6 @@
 - [Motor de Inferencia Avanzado](inference_engine.md)
 - [Recetas Forge](forge.md)
 - [Consola de Administración bgustui](bgustui_guide.md)
+- [Vitrina B-GUST Studio](bgust_studio.md)
 - [Política Local-First](local-first.md)
 - [Referencia de API](api.md)

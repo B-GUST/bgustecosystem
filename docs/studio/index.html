@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B-GUST Studio — Vitrina & Playground Metacognitivo</title>
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-card: #121826;
+            --accent-cyan: #00f2fe;
+            --accent-purple: #4facfe;
+            --text-main: #f0f4f8;
+            --text-muted: #8a99ad;
+            --border-color: #1e293b;
+        }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        h1 {
+            font-size: 2.8rem;
+            margin: 0;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 1rem auto 0;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .card h2 {
+            margin-top: 0;
+            color: var(--accent-cyan);
+            font-size: 1.5rem;
+        }
+        label {
+            display: block;
+            margin-top: 1rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        input, select {
+            width: 100%;
+            padding: 0.8rem;
+            margin-top: 0.4rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: #0f172a;
+            color: var(--text-main);
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        .btn {
+            display: inline-block;
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            color: #000;
+            font-weight: 700;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            cursor: pointer;
+            text-align: center;
+            font-size: 1rem;
+            transition: transform 0.2s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .result-box {
+            background: #090d16;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: #38bdf8;
+            white-space: pre-wrap;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>B-GUST Studio</h1>
+        <p class="subtitle">Vitrina Metacognitiva & Calculadora Cero-Costo de APIs en Rust</p>
+    </header>
+
+    <div class="container">
+        <!-- Card 1: Metacognitive Playground -->
+        <div class="card">
+            <h2>🧠 Autopsia Cognitiva (Playground)</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Prueba cómo B-GUST traduce tu estilo de pensamiento a reglas de System Prompt para agentes.</p>
+
+            <label for="prioridad">1. Prioridad de Arquitectura</label>
+            <select id="prioridad">
+                <option value="Modularidad Estricta & Tipos en Rust">Modularidad Estricta & Tipos en Rust</option>
+                <option value="Velocidad Extrema de Inferencia">Velocidad Extrema de Inferencia</option>
+                <option value="Seguridad Cero-Conocimiento">Seguridad Cero-Conocimiento</option>
+            </select>
+
+            <label for="prohibiciones">2. Línea Roja (Prohibición Estricta)</label>
+            <input type="text" id="prohibiciones" value="Prohibido try/catch silencioso o fallbacks vacíos">
+
+            <label for="tarea">3. Tarea de Prueba</label>
+            <input type="text" id="tarea" value="Refactorizar cliente de ingesta ETL">
+
+            <button class="btn" onclick="simularPerfil()">Generar System Prompt Metacognitivo</button>
+
+            <div class="result-box" id="promptResult">// Haz clic en el botón para simular...</div>
+        </div>
+
+        <!-- Card 2: API Cost Calculator -->
+        <div class="card">
+            <h2>💰 Calculadora de Ahorro de APIs</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Compara tu gasto actual en OpenAI Cloud vs. B-GUST Local-First.</p>
+
+            <label for="tokensMensuales">Tokens Mensuales Consumidos (Millones)</label>
+            <input type="number" id="tokensMensuales" value="50" oninput="calcularAhorro()">
+
+            <label for="costoOpenAI">Costo Promedio OpenAI por Millón ($)</label>
+            <input type="number" id="costoOpenAI" value="10.00" oninput="calcularAhorro()">
+
+            <div style="margin-top: 2rem;">
+                <div style="font-size: 0.9rem; color: var(--text-muted);">Gasto Mensual Estimado en Nube:</div>
+                <div style="font-size: 1.8rem; font-weight: 700; color: #ef4444;" id="gastoCloud">$500 USD / mes</div>
+
+                <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 1rem;">Gasto Mensual con B-GUST Local-First:</div>
+                <div style="font-size: 2.2rem; font-weight: 800; color: #10b981;">$0.00 USD / mes</div>
+
+                <div style="font-size: 0.95rem; font-weight: 600; color: var(--accent-cyan); margin-top: 1rem;" id="ahorroTotal">Ahorro Anual Total: $6,000 USD</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 B-GUST Ecosystem Engineering — Open Core MIT / BSL 1.1</p>
+    </footer>
+
+    <script>
+        function simularPerfil() {
+            const prio = document.getElementById('prioridad').value;
+            const pro = document.getElementById('prohibiciones').value;
+            const tar = document.getElementById('tarea').value;
+
+            const prompt = `[SYSTEM PROMPT - ROLE: CRITIC]
+Persona: Representas la cognición de August.
+REGLA DE ORO: ${prio}
+LÍNEA ROJA (ZERO TOLERANCE): - ${pro}
+CRITERIO DE PARADA: Score >= 0.92
+TASK CONTEXT: ${tar}`;
+
+            document.getElementById('promptResult').innerText = prompt;
+        }
+
+        function calcularAhorro() {
+            const tokens = parseFloat(document.getElementById('tokensMensuales').value) || 0;
+            const costo = parseFloat(document.getElementById('costoOpenAI').value) || 0;
+            const mensual = tokens * costo;
+            const anual = mensual * 12;
+
+            document.getElementById('gastoCloud').innerText = `$${mensual.toLocaleString()} USD / mes`;
+            document.getElementById('ahorroTotal').innerText = `Ahorro Anual Total: $${anual.toLocaleString()} USD`;
+        }
+
+        calcularAhorro();
+    </script>
+</body>
+</html>
