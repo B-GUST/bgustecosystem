@@ -444,6 +444,13 @@ main
     branch: main
     date: "2026-08-03T00:11:00Z"
 
+  - id: C066
+    hash: HEAD
+    intent: "Hito 1: Gateway Proxy 12/12, Auth JWT Criptográfica & Documento de Arquitectura bgustforge"
+    note: "Actualizado gateway.rs en bgustforge para enrutamiento proxy de 12/12 microservicios desde RegistryStore y verificacion criptografica JWT real con bgust_common. Generado docs/architecture_audit_bgustforge.md."
+    branch: main
+    date: "2026-08-03T00:44:00Z"
+
   - id: C064
     hash: HEAD
     intent: "Plan Maestro de Documentación Investor-Grade y Auditoría de Arquitectura de bgustforge"
