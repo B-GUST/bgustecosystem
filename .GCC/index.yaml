@@ -388,6 +388,13 @@ main
     branch: main
     date: "2026-08-02T21:35:00Z"
 
+  - id: C056
+    hash: HEAD
+    intent: "Plan de Ingeniería Inversa: vLLM (PagedAttention) y SGLang (RadixAttention) para Servidor de Inferencia en Rust"
+    note: "Diseño arquitectónico de servidor de inferencia nativo en Rust combinando PagedAttention (gestión de memoria KV virtual de vLLM), RadixAttention (caché de prefijos de System Prompts de SGLang para enjambres), QLoRA manual autograd de Unsloth y MoE disk-streaming de Colibri. Documentado en docs/plans/vllm_sglang_reverse_engineering_inference_server_plan.md."
+    branch: main
+    date: "2026-08-02T22:54:00Z"
+
 worktrees: []
 
 decisions:
@@ -519,3 +526,9 @@ decisions:
     date: "2026-08-02T21:35:00Z"
     status: "PROPOSED"
     description: "Diseño estratégico para integrar Woodpecker CI (motor de CI/CD sobre contenedores local en puerto 8000) para orquestar pipelines DAG (.woodpecker/ ingest, train, moe, swarm, e2e) y telemetría 100% offline (exportador OTel en Rust, servidor Prometheus local para /metrics y dashboards en Grafana con trazabilidad de auditoría en SurrealDB). Documentado en docs/plans/woodpecker_pipeline_orchestration_and_telemetry_plan.md."
+
+  - id: D014
+    title: "Ingeniería Inversa de vLLM & SGLang para Servidor de Inferencia Ultraligero en Rust"
+    date: "2026-08-02T22:54:00Z"
+    status: "PROPOSED"
+    description: "Evaluación técnica y plan de ingeniería inversa de las tripas de vLLM (PagedAttention para memoria KV por páginas virtuales) y SGLang (RadixAttention para caché de prefijos compartida en enjambres de agentes). Propuesta de consolidar la 'Cuádruple Corona' de inferencia ultraligera en Rust (Unsloth + Colibri + vLLM + SGLang) como motor REST/gRPC/MCP sin UIs ni dependencias pesadas. Documentado en docs/plans/vllm_sglang_reverse_engineering_inference_server_plan.md."
