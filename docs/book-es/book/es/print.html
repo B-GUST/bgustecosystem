@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-ab489500.js";
+            window.path_to_searchindex_js = "searchindex-57499446.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-2f99e836.js"></script>
+        <script src="toc-289e4c68.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -451,6 +451,20 @@ student es un modelo de espacio de estados discreto.</li>
 let sequencer = HybridSequencer::new(bert, mamba, adapter, HybridOrder::TransformerThenSSM);
 let y: Vec&lt;f32&gt; = sequencer.forward("el recurso de amparo es procedente");
 <span class="boring">}</span></code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="-consola-de-administración-visual-bgustui"><a class="header" href="#-consola-de-administración-visual-bgustui">🖥️ Consola de Administración Visual (<code>bgustui</code>)</a></h1>
+<p><code>bgustui</code> es la consola interactiva en terminal (TUI) desarrollada en Rust con Ratatui para la gestión y monitoreo en vivo de los 10 microservicios de <code>bgustecosystem</code>.</p>
+<hr>
+<h2 id="1--ejecución"><a class="header" href="#1--ejecución">1. 🚀 Ejecución</a></h2>
+<pre><code class="language-bash">cargo run -p bgustui
+</code></pre>
+<hr>
+<h2 id="2--capacidades-monitoreadas"><a class="header" href="#2--capacidades-monitoreadas">2. 📊 Capacidades Monitoreadas</a></h2>
+<ul>
+<li><strong>Estado de Microservicios</strong>: Inspección en vivo del registro de microservicios (<code>bgustalgorithms</code>, <code>bgustswarm</code>, <code>bgustserver</code>, <code>bgustflow</code>, <code>bgustforge</code>, <code>bgustscraper</code>, etc.).</li>
+<li><strong>Sesiones MCP</strong>: Monitoreo de herramientas activas del Model Context Protocol.</li>
+<li><strong>Seguridad</strong>: Validación de llaves maestras de sesión AES-256-GCM.</li>
+</ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="política-local-first"><a class="header" href="#política-local-first">Política Local-First</a></h1>
 <p>Aprobada en <code>D003</code> y reforzada en <code>D006</code>, el ecosistema se rige por cuatro premisas no negociables:</p>
