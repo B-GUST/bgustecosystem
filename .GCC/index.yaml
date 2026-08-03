@@ -423,6 +423,13 @@ main
     branch: main
     date: "2026-08-02T23:52:00Z"
 
+  - id: C061
+    hash: HEAD
+    intent: "Fase 4: Empaquetado Open Core (Crates.io MIT + Script install.sh BSL 1.1)"
+    note: "Creado script ejecutable de instalacion universal scripts/install.sh con autodetección de OS/arch y agregados archivos de licencias duales LICENSE-MIT y LICENSE-BSL."
+    branch: main
+    date: "2026-08-03T00:00:00Z"
+
 worktrees: []
 
 decisions:
