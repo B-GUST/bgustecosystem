@@ -395,6 +395,13 @@ main
     branch: main
     date: "2026-08-02T22:54:00Z"
 
+  - id: C057
+    hash: HEAD
+    intent: "Plan Maestro de Fases de Ejecución y Salida al Mercado (Go-To-Market Roadmap)"
+    note: "Diseñado plan maestro en 6 fases para ejecucion y salida al mercado (Inferencia Avanzada, Woodpecker CI & Telemetria, Consola bgustui, Empaquetado Open Core, Vitrina Web B-GUST Studio y Suite de Documentacion Maestra). Documentado en docs/plans/go_to_market_and_execution_roadmap.md."
+    branch: main
+    date: "2026-08-02T23:25:00Z"
+
 worktrees: []
 
 decisions:
@@ -532,3 +539,9 @@ decisions:
     date: "2026-08-02T22:54:00Z"
     status: "PROPOSED"
     description: "Evaluación técnica y plan de ingeniería inversa de las tripas de vLLM (PagedAttention para memoria KV por páginas virtuales) y SGLang (RadixAttention para caché de prefijos compartida en enjambres de agentes). Propuesta de consolidar la 'Cuádruple Corona' de inferencia ultraligera en Rust (Unsloth + Colibri + vLLM + SGLang) como motor REST/gRPC/MCP sin UIs ni dependencias pesadas. Documentado en docs/plans/vllm_sglang_reverse_engineering_inference_server_plan.md."
+
+  - id: D015
+    title: "Plan Maestro de Fases de Ejecución y Salida al Mercado (Go-To-Market Roadmap)"
+    date: "2026-08-02T23:25:00Z"
+    status: "PROPOSED"
+    description: "Aprobada la hoja de ruta estructurada en 6 fases impecablemente documentadas para completar la ejecución técnica y comercialización de bgustecosystem (Fase 1: Inferencia PagedAttention/RadixAttention; Fase 2: Woodpecker CI & Telemetría OTel; Fase 3: Consola bgustui; Fase 4: Distribución Open Core Crates.io/install.sh; Fase 5: Vitrina B-GUST Studio; Fase 6: Suite de Documentación Maestra en mdBook y Rustdoc). Documentado en docs/plans/go_to_market_and_execution_roadmap.md."
