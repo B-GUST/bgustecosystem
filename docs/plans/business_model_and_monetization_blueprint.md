@@ -125,3 +125,42 @@ Para captar la atención de fondos de inversión (VCs, Business Angels), la vitr
 - [ ] **Fase B (Vitrina Web B-GUST Studio)**: Crear una página web moderna con el playground interactivo de autopsia cognitiva y calculadora de ahorro de costos.
 - [ ] **Fase C (Outreach B2B & Pilotos)**: Presentar la propuesta a 10 firmas locales/regionales para cerrar los primeros 3 programas piloto pagados ($2,500/mes).
 - [ ] **Fase D (Pitch Deck a Inversionistas)**: Presentar a inversores con métricas reales: $7.5k+ MRR, 100% código Rust, cero dependencia de APIs de terceros.
+
+---
+
+## 6. Estrategia de Distribución: Crates.io vs. Script `install.sh` (Modelo Open Core)
+
+Para responder a la pregunta de empaquetado y distribución: **No se debe elegir una sola vía, sino combinar ambas bajo la arquitectura Open Core**.
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│                        CANAL DE DISTRIBUCIÓN 1                         │
+│                    Crates.io & npm (Licencia MIT)                      │
+│                                                                        │
+│ • Componentes: bgustcli, bgustalgorithms, bgust-common, bgustdown,      │
+│   bgustreadimg, conectores MCP.                                        │
+│ • Mecanismo: `cargo install bgustcli` o `npm install -g @bgust/cli`.   │
+│ • Objetivo: Adopción viral inmediata por desarrolladores, confianza    │
+│   de código abierto y tracción comunitaria.                            │
+└────────────────────────────────────────────────────────────────────────┘
+                                   │
+                                   ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│                        CANAL DE DISTRIBUCIÓN 2                         │
+│          Script install.sh + GitHub Releases (Licencia BSL 1.1)        │
+│                                                                        │
+│ • Componentes: Stack completo unificado (bgustswarm metacognitivo,     │
+│   bgustforge MoE, bgustserver multitenant, auditoría SOC2).            │
+│ • Mecanismo: `curl -sSL https://get.bgust.io/install.sh | bash`.        │
+│ • Instalación: Descarga binarios precompilados en Rust para el OS       │
+│   detectado (Linux/macOS/Windows) y levanta los demonios locales.      │
+│ • Licencia & Monetización: Gratuito para dev/startups; empresas        │
+│   medianas/grandes requieren Licencia Comercial B2B ($1.5k-$5k/mes).    │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+### **Resumen de Respuesta Estratégica**:
+
+1. **¿Código Abierto o Privativo?**: **Modelo Open Core (Dual)**. El núcleo básico y herramientas de desarrollo son código abierto (MIT) en Crates.io para crear tracción sin fricción. El stack enterprise orquestado (`bgustswarm` + `bgustforge` + multitenancy) se distribuye bajo BSL 1.1 vía script `install.sh`.
+2. **¿Cobrar solo por Soporte?**: **No solo soporte**. Vender soporte consultivo tiene múltiplos de valoración bajos (2x-3x). Al cobrar por la **Licencia Comercial BSL + Soporte SLA**, vendes software recurrente (ARR / MRR), lo cual incrementa la valoración del negocio ante inversionistas a **10x-15x el ingreso anual**.
+
