@@ -472,6 +472,13 @@ main
     branch: main
     date: "2026-08-03T00:56:00Z"
 
+  - id: C070
+    hash: HEAD
+    intent: "Propuesta de Tesis de Maestría y Plan de Seminarios Académicos"
+    note: "Definida propuesta de tesis de maestria en docs/thesis_and_academic_seminars_proposal.md integrando PMO/Gobernanza (ISO 42001/PMBOK7/DevSecOps), MLOps/Data/Models (vLLM/SGLang/Mamba/ISA) y Arquitectura AI PaaS (bgustforge), junto con 4 seminarios academicos para unidades de credito."
+    branch: main
+    date: "2026-08-03T01:15:00Z"
+
   - id: C064
     hash: HEAD
     intent: "Plan Maestro de Documentación Investor-Grade y Auditoría de Arquitectura de bgustforge"
@@ -641,3 +648,9 @@ decisions:
     date: "2026-08-03T04:45:00Z"
     status: "APPROVED"
     description: "Auditados los 20 planes de docs/plans/ (registro C065; documento en docs/plans/ecosystem_build_history_summary.md). El resumen documental traza la construcción en 10 fases (A-J): A) bgustdown scraper C001-C016; B) consenso DAG Redpanda/SurrealDB/MinIO/LakeFS/MLflow C017; C) ingesta crawler/engineer/trainer D001 C018-C022; D) 100% local Rust-first D003 C023; E) seguridad+OpenAPI+mdBook D004/D006 C024-C034; F) operación CLI y registro cifrado D007 C035-C036; G) forja de algoritmos y Unsloth/Colibri D008/D009/D010 C037-C045; H) bgustswarm+MCP D011 C047-C053; I) negocio y GTM D012-D015 C054-C063; J) plan maestro de documentación D016 C064. Documentado el estado real vs planeado (inferencia ultraligera D014 parcial, CI/telemetría D013 propuesto, GTM fases 1-6 ejecutadas, distribución Crates.io pendiente)."
+
+  - id: D018
+    title: "Propuesta de Tesis de Maestría y Estructura de Seminarios Académicos"
+    date: "2026-08-03T01:15:00Z"
+    status: "APPROVED"
+    description: "Aprobada la propuesta de tesis de maestria y articulación académica de B-GUST Ecosystem en docs/thesis_and_academic_seminars_proposal.md. Integra 3 pilares (PMO/Gobernanza ISO 42001/PMBOK7/DevSecOps, MLOps/Inferencia Paged-Radix/Mamba-ISA, Arquitectura AI PaaS bgustforge), sistematiza la metodología científica de producción de conocimiento y define 4 seminarios magistrales para unidades de crédito académico."
