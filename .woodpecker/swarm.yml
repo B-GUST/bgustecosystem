@@ -1,0 +1,5 @@
+pipeline:
+  metacognitive_swarm_test:
+    image: rust:1.80-slim
+    commands:
+      - cargo test -p bgustswarm

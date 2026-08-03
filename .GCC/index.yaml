@@ -409,6 +409,13 @@ main
     branch: main
     date: "2026-08-02T23:45:00Z"
 
+  - id: C059
+    hash: HEAD
+    intent: "Fase 2: Orquestación de CI/CD (Woodpecker CI) & Telemetría Offline (OTel + Prometheus)"
+    note: "Definidos pipelines DAG en .woodpecker/ (ingest, train, moe, swarm, e2e) y agregados servicios Woodpecker CI Server/Agent, OTel Collector, Prometheus y Grafana a docker-compose.yml."
+    branch: main
+    date: "2026-08-02T23:51:00Z"
+
 worktrees: []
 
 decisions:

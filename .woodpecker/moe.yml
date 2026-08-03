@@ -1,0 +1,5 @@
+pipeline:
+  moe_disk_streaming:
+    image: rust:1.80-slim
+    commands:
+      - cargo test -p bgustalgorithms --test integration_test

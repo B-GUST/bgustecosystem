@@ -1,0 +1,9 @@
+pipeline:
+  crawl:
+    image: rust:1.80-slim
+    commands:
+      - cargo run -p bgustcrawler -- --config ./config/legal_crawl.yaml
+  parse_ocr:
+    image: rust:1.80-slim
+    commands:
+      - cargo run -p bgustreadimg -- batch --input /data/pdf_scans --output /data/markdown

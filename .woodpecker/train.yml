@@ -1,0 +1,9 @@
+pipeline:
+  qlora_manual_autograd:
+    image: rust:1.80-slim
+    commands:
+      - cargo test --test qlora_test -p bgusttrainer
+  paged_optimizer_offload:
+    image: rust:1.80-slim
+    commands:
+      - cargo test --test paged_optimizer_test -p bgusttrainer

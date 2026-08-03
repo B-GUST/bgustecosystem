@@ -1,0 +1,13 @@
+pipeline:
+  workspace_check:
+    image: rust:1.80-slim
+    commands:
+      - cargo check --workspace
+  workspace_test:
+    image: rust:1.80-slim
+    commands:
+      - cargo test --workspace
+  e2e_flow:
+    image: rust:1.80-slim
+    commands:
+      - cargo run -p bgustcli -- e2e
