@@ -7,5 +7,6 @@
 - [Algorithms & Optimization](algorithms_optimization.md)
 - [Advanced Inference Engine](inference_engine.md)
 - [Forge Recipes](forge.md)
+- [bgustui Administration Console](bgustui_guide.md)
 - [Local-First Policy](local-first.md)
 - [API Reference](api.md)

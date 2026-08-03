@@ -416,6 +416,13 @@ main
     branch: main
     date: "2026-08-02T23:51:00Z"
 
+  - id: C060
+    hash: HEAD
+    intent: "Fase 3: Consola de Administración Visual / TUI (bgustui)"
+    note: "Creado crate bgustui en Rust con Ratatui para monitoreo interactivo en vivo de los 10 microservicios, sesiones MCP y llaves de sesion. Integrados capitulos en mdBook bilingue (bgustui_guide.md)."
+    branch: main
+    date: "2026-08-02T23:52:00Z"
+
 worktrees: []
 
 decisions:
