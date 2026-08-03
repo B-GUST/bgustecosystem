@@ -493,6 +493,13 @@ main
     branch: main
     date: "2026-08-03T04:45:00Z"
 
+
+  - id: C066
+    hash: 6f3bbf44
+    intent: "docs(gcc): Persist bgustui Dioxus 0.7 visual console migration plan (D019/C066) in docs/plans"
+    note: "Migración bgustui TUI Ratatui -> consola web fullstack Dioxus 0.7 (capa visual de bgustforge); un CLI (bgustcli) + un frontal; se depreca la TUI (redundante con bgustcli status); se quita dioxus 0.5 muerto de bgustserver; paneles dashboard/simulador/flows/crawler/algorithms/forge playground; bgustcli forge-inference cableado; requiere dx + wasm32-unknown-unknown"
+    branch: main
+    date: "2026-08-03T20:12:04Z"
 worktrees: []
 
 decisions:
