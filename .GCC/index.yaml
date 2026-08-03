@@ -451,6 +451,13 @@ main
     branch: main
     date: "2026-08-03T00:44:00Z"
 
+  - id: C067
+    hash: HEAD
+    intent: "Hito 2: Endpoints HTTP de Inferencia REST/MCP (/v1/inference/chat) & Documentación por Microservicio"
+    note: "Implementados endpoints REST /v1/inference/chat y /v1/inference/cache/stats en bgustforge conectados a PagedKvCache y RadixAttentionTree. Creados READMEs estandarizados de 7 secciones en bgust-common, bgustcli, bgustalgorithms y bgustswarm."
+    branch: main
+    date: "2026-08-03T00:50:00Z"
+
   - id: C064
     hash: HEAD
     intent: "Plan Maestro de Documentación Investor-Grade y Auditoría de Arquitectura de bgustforge"
