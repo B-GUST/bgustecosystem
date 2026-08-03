@@ -444,6 +444,13 @@ main
     branch: main
     date: "2026-08-03T00:11:00Z"
 
+  - id: C064
+    hash: HEAD
+    intent: "Plan Maestro de Documentación Investor-Grade y Auditoría de Arquitectura de bgustforge"
+    note: "Guardado en GCC el plan de documentación completo (docs/plans/master_documentation_plan.md) aprobado en interacción de auditoría: taxonomía oficial (bgustforge=producto/control plane candidato, 12 microservicios de la forja, capa visual fuera de la forja: bgustcli/bgustui/frontend Dioxus/landings), branding bgustecosystem como paraguas de B-GUST, 7 fases (rebaseline, auditoría docs/architecture_audit_bgustforge.md + roadmap de gaps, doc por microservicio con plantilla de 7 secciones, potenciar mdBook bilingüe, capa inversor, consistencia/typo bgustrainer, data room). Naming comercial DIFERIDO hasta cerrar gaps. Tooling: llama.cpp/llama-server (Qwen2.5-7B, Ministral-3-3B), no Ollama. Hallazgos auditados: gateway proxy solo 2/12 servicios, tenant sin verificación JWT, motor de inferencia (radix/paged KV) standalone, registry ~/.bgust/ecosystem.registry.enc con 6 servicios."
+    branch: main
+    date: "2026-08-03T04:19:02Z"
+
 worktrees: []
 
 decisions:
@@ -587,3 +594,9 @@ decisions:
     date: "2026-08-02T23:25:00Z"
     status: "PROPOSED"
     description: "Aprobada la hoja de ruta estructurada en 6 fases impecablemente documentadas para completar la ejecución técnica y comercialización de bgustecosystem (Fase 1: Inferencia PagedAttention/RadixAttention; Fase 2: Woodpecker CI & Telemetría OTel; Fase 3: Consola bgustui; Fase 4: Distribución Open Core Crates.io/install.sh; Fase 5: Vitrina B-GUST Studio; Fase 6: Suite de Documentación Maestra en mdBook y Rustdoc). Documentado en docs/plans/go_to_market_and_execution_roadmap.md."
+
+  - id: D016
+    title: "Plan Maestro de Documentación Investor-Grade (bgustforge / B-GUST Ecosystem)"
+    date: "2026-08-03T04:19:02Z"
+    status: "APPROVED"
+    description: "Plan de documentación aprobado en interacción de auditoría (registro C064; documento en docs/plans/master_documentation_plan.md). 1. Taxonomía: bgustecosystem solo directorio contenedor y marca paraguas de B-GUST; bgustforge es el producto (control plane candidato: gateway + orquestador Docker + planner + motor de inferencia); 12 microservicios de la forja (common, server, algorithms, flow, scraper, crawler, down, readimg, engineer, trainer, simulator, swarm); capa visual FUERA de la forja (bgustcli, bgustui, frontend Dioxus, landings). 2. Naming comercial DIFERIDO: denominación (BaaS/AI PaaS/orquestador/plataforma) se decidirá tras la auditoría formal y cierre de gaps; el plan documenta hechos con evidencia file:line, sin etiquetas comerciales. 3. Auditoría (Fase 1): docs/architecture_audit_bgustforge.md + docs/architecture_roadmap.md con gaps (auth JWT real en gateway, proxy 12/12, registro distribuido, motor de inferencia conectado, control-plane DB, single-node→cluster) SIN cambios de código. 4. Tooling: llama.cpp llama-server (Qwen2.5-7B / Ministral-3-3B) solo para revisión; Ollama no instalado. 5. 7 fases: 0 rebaseline post-features, 1 auditoría, 2 doc por microservicio (plantilla 7 secciones), 3 potenciar mdBook bilingüe, 4 capa inversor (TAM/SAM/SOM, company profile, compliance, benchmarks), 5 consistencia (typo bgustrainer, puertos, status tracker, CHANGELOG), 6 data room. Orden: 0→1→2→3→5→4→6. Requiere datos del usuario (TAM, entidad legal, equipo) en Fase 4."
