@@ -506,6 +506,12 @@ main
     intent: "docs(gcc): fix C096 -> C066 in index timeline"
     branch: main
     date: "2026-08-03T20:12:19Z"
+
+  - id: C068
+    hash: b4168f5a
+    intent: "docs(gcc): fix C097 -> C067 in index timeline"
+    branch: main
+    date: "2026-08-03T20:14:00Z"
 worktrees: []
 
 decisions:
