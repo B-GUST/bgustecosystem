@@ -381,6 +381,13 @@ main
     branch: main
     date: "2026-08-02T15:27:00Z"
 
+  - id: C055
+    hash: HEAD
+    intent: "Plan Estratégico de Orquestación con Woodpecker CI y Telemetría Offline del Ecosistema"
+    note: "Elaborado el plan técnico de orquestación de pipelines mediante Woodpecker CI (.woodpecker/ ingest, train, moe, swarm, e2e) y telemetría 100% offline (tracing OTel, Prometheus /metrics y dashboards en Grafana). Documentado en docs/plans/woodpecker_pipeline_orchestration_and_telemetry_plan.md."
+    branch: main
+    date: "2026-08-02T21:35:00Z"
+
 worktrees: []
 
 decisions:
@@ -506,3 +513,9 @@ decisions:
     date: "2026-08-02T15:27:00Z"
     status: "APPROVED"
     description: "Aprobado el plan estratégico de monetización para bgustblueprint: licenciamiento dual MIT para el core abierto y BSL 1.1 para el motor enterprise (bgustswarm metacognitivo, auditoría SOC2 y control plane multitenant); modelo híbrido B2B SaaS para firmas corporativas y B2B2C OEM para ISVs; programa de 3 pilotos pagados ($2,500/mes) para tracción inicial e inversión; y vitrina interactiva B-GUST Studio con calculadora de ahorro de costos de API. Documentado en docs/plans/business_model_and_monetization_blueprint.md."
+
+  - id: D013
+    title: "Orquestación de Pipelines con Woodpecker CI y Telemetría Offline (OTel + Prometheus)"
+    date: "2026-08-02T21:35:00Z"
+    status: "PROPOSED"
+    description: "Diseño estratégico para integrar Woodpecker CI (motor de CI/CD sobre contenedores local en puerto 8000) para orquestar pipelines DAG (.woodpecker/ ingest, train, moe, swarm, e2e) y telemetría 100% offline (exportador OTel en Rust, servidor Prometheus local para /metrics y dashboards en Grafana con trazabilidad de auditoría en SurrealDB). Documentado en docs/plans/woodpecker_pipeline_orchestration_and_telemetry_plan.md."
