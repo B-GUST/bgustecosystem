@@ -500,6 +500,12 @@ main
     note: "Migración bgustui TUI Ratatui -> consola web fullstack Dioxus 0.7 (capa visual de bgustforge); un CLI (bgustcli) + un frontal; se depreca la TUI (redundante con bgustcli status); se quita dioxus 0.5 muerto de bgustserver; paneles dashboard/simulador/flows/crawler/algorithms/forge playground; bgustcli forge-inference cableado; requiere dx + wasm32-unknown-unknown"
     branch: main
     date: "2026-08-03T20:12:04Z"
+
+  - id: C067
+    hash: d9c11e83
+    intent: "docs(gcc): fix C096 -> C066 in index timeline"
+    branch: main
+    date: "2026-08-03T20:12:19Z"
 worktrees: []
 
 decisions:
