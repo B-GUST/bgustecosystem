@@ -430,6 +430,13 @@ main
     branch: main
     date: "2026-08-03T00:00:00Z"
 
+  - id: C062
+    hash: HEAD
+    intent: "Fase 5: Vitrina Web & Playground Interactivo (B-GUST Studio)"
+    note: "Creado sitio web interactivo docs/studio/index.html con playground de autopsia cognitiva de 5 dimensiones y calculadora de ahorro de costos de API. Integrado en mdBook bilingue (bgust_studio.md)."
+    branch: main
+    date: "2026-08-03T00:10:00Z"
+
 worktrees: []
 
 decisions:
