@@ -654,3 +654,9 @@ decisions:
     date: "2026-08-03T01:15:00Z"
     status: "APPROVED"
     description: "Aprobada la propuesta de tesis de maestria y articulación académica de B-GUST Ecosystem en docs/thesis_and_academic_seminars_proposal.md. Integra 3 pilares (PMO/Gobernanza ISO 42001/PMBOK7/DevSecOps, MLOps/Inferencia Paged-Radix/Mamba-ISA, Arquitectura AI PaaS bgustforge), sistematiza la metodología científica de producción de conocimiento y define 4 seminarios magistrales para unidades de crédito académico."
+
+  - id: D019
+    title: "Migración de bgustui: de TUI Ratatui a Consola Web Fullstack Dioxus 0.7"
+    date: "2026-08-03T00:00:00Z"
+    status: "APPROVED"
+    description: "Plan aprobado (C066; documento en docs/plans/bgustui_dioxus_070_visual_console_migration_plan.md). bgustui se convierte en la capa visual de bgustforge: consola web fullstack Dioxus 0.7, dejando bgustcli como único CLI (un CLI + un frontal). La TUI ratatui es redundante con `bgustcli status` (health checks reales ya en api.rs) y se depreca sin pérdida funcional. Fases: 1) reescribir bgustui (Cargo.toml quita ratatui/crossterm, añade dioxus 0.7 fullstack; src/main.rs servidor axum, src/web.rs wasm, server functions proxy al gateway bgustserver; paneles dashboard/simulador/flows/crawler/algorithms/forge playground JWT-AES); 2) consolidar CLI (cablear forge_inference dead code api.rs:344 como `bgustcli forge-inference`); 3) quitar dioxus 0.5 muerto de bgustserver (Cargo.toml:16, 0 referencias en src) y actualizar connectors.rs; 4) docs (bgustui_guide, roadmap, README) y verificación (build/clippy/test + E2E manual). Requisito build web: dx + wasm32-unknown-unknown. bgustserver ya expone /api/v1/connectors{,/health}/{name}/invoke, montecarlo, dag, projects, crawl, execute."
