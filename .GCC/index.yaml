@@ -402,6 +402,13 @@ main
     branch: main
     date: "2026-08-02T23:25:00Z"
 
+  - id: C058
+    hash: HEAD
+    intent: "Fase 1: Motor de Inferencia Avanzado (PagedAttention & RadixAttention) en bgustforge"
+    note: "Implementado PagedKvCache (vLLM virtual memory blocks) y RadixAttentionTree (SGLang prefix caching) en bgustforge. Integrados capitulos en mdBook bilingue (inference_engine.md) y verificados tests unitarios paged_radix_test."
+    branch: main
+    date: "2026-08-02T23:45:00Z"
+
 worktrees: []
 
 decisions:
