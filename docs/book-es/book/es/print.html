@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-d0c8e894.js";
+            window.path_to_searchindex_js = "searchindex-ab489500.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-c48bde23.js"></script>
+        <script src="toc-2f99e836.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -384,6 +384,22 @@ bgustcli moe-stream --experts 8 --top-k 2
 # Ejecutar demo E2E completa
 bgustcli e2e
 </code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="-motor-de-inferencia-avanzado-pagedattention--radixattention"><a class="header" href="#-motor-de-inferencia-avanzado-pagedattention--radixattention">🚀 Motor de Inferencia Avanzado (PagedAttention &amp; RadixAttention)</a></h1>
+<p>El motor de inferencia de la <strong><code>bgustforge</code></strong> combina las cuatro mayores innovaciones de la industria en un binario nativo en Rust libre de sobrecarga:</p>
+<hr>
+<h2 id="1--pagedattention-paged_kv_cachers"><a class="header" href="#1--pagedattention-paged_kv_cachers">1. 📄 PagedAttention (<code>paged_kv_cache.rs</code>)</a></h2>
+<p>Inspirado en <strong>vLLM</strong>, PagedAttention administra la memoria del KV-Cache como la memoria virtual de un Sistema Operativo.</p>
+<ul>
+<li><strong>Bloques Virtuales</strong>: Asigna bloques físicos de 16 tokens bajo demanda.</li>
+<li><strong>Cero Fragmentación</strong>: Elimina el 60-80% del desperdicio de VRAM/RAM.</li>
+</ul>
+<hr>
+<h2 id="2--radixattention-radix_attentionrs"><a class="header" href="#2--radixattention-radix_attentionrs">2. 🌲 RadixAttention (<code>radix_attention.rs</code>)</a></h2>
+<p>Inspirado en <strong>SGLang</strong>, RadixAttention utiliza un Árbol Radix para indexar el KV-Cache de losSystem Prompts compartidos entre los agentes de <code>bgustswarm</code>.</p>
+<ul>
+<li><strong>Pre-Fill Latency 0 ms</strong>: Los agentes Analista, Estratega, Creador y Crítico comparten el contexto precalculado sin duplicar memoria.</li>
+</ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="recetas-forge"><a class="header" href="#recetas-forge">Recetas Forge</a></h1>
 <p>Forge es el <strong>lenguaje de recetas</strong> para ensamblar backbones de ML/DL. Está implementado en
