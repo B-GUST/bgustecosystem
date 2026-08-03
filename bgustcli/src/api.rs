@@ -315,28 +315,50 @@ pub async fn moe_stream(experts: usize, top_k: usize) -> Result<()> {
     Ok(())
 }
 
-pub async fn swarm(profile: &str, task_id: &str, problem: Option<&str>) -> Result<()> {
+pub async fn swarm(profile_name: &str, task_id: &str, prompt: Option<&str>) -> Result<()> {
     let registry = store();
-    let base = resolve(&registry, "bgustswarm", 5006);
+    let swarm_url = resolve(&registry, "bgustswarm", 5006);
     let client = http_client().await;
 
-    let problem_statement = problem.unwrap_or("Model metacognitive heuristics for decoupled agent swarm architecture");
-    println!("→ Running Metacognitive Swarm Task (Profile={profile}, TaskID={task_id})");
-
-    let payload = json!({
-        "task_id": task_id,
-        "problem_statement": problem_statement
-    });
-
-    let url = format!("{base}/swarm/run");
-    println!("→ POST {url}");
-    let resp = client
-        .post(&url)
-        .json(&payload)
+    let res = client
+        .post(format!("{}/v1/swarm/evaluate", swarm_url))
+        .json(&json!({
+            "profile_name": profile_name,
+            "task_id": task_id,
+            "prompt": prompt.unwrap_or("Default E2E prompt")
+        }))
         .send()
         .await
-        .context("calling bgustswarm /swarm/run (is it up? run `bgustcli up`)")?;
-    let body: Value = resp.json().await.unwrap_or_else(|_| Value::Null);
-    println!("{}", serde_json::to_string_pretty(&body).unwrap_or_default());
+        .context("Failed to invoke bgustswarm")?;
+
+    if res.status().is_success() {
+        let body: Value = res.json().await?;
+        println!("  ✔ bgustswarm Metacognitive DAG execution score: {}", body["final_score"]);
+        println!("    Critic Reflection Loop attempts: {}", body["critic_iterations"]);
+    } else {
+        println!("  ✖ bgustswarm returned status {}", res.status());
+    }
+    Ok(())
+}
+
+pub async fn forge_inference(prompt: &str) -> Result<()> {
+    let registry = store();
+    let forge_url = resolve(&registry, "bgustforge", 8081);
+    let client = http_client().await;
+
+    let res = client
+        .post(format!("{}/v1/inference/chat", forge_url))
+        .json(&json!({ "prompt": prompt }))
+        .send()
+        .await
+        .context("Failed to connect to bgustforge inference")?;
+
+    if res.status().is_success() {
+        let body: Value = res.json().await?;
+        println!("  ✔ bgustforge Paged/Radix Inference response: {}", body["response"]);
+        println!("    Paged KV free blocks: {}", body["paged_kv"]["free_blocks"]);
+    } else {
+        println!("  ✖ bgustforge inference returned status {}", res.status());
+    }
     Ok(())
 }
