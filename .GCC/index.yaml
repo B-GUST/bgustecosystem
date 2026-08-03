@@ -465,6 +465,13 @@ main
     branch: main
     date: "2026-08-03T00:54:00Z"
 
+  - id: C069
+    hash: HEAD
+    intent: "Hito 4: Data Room de Inversión & Documentos Investor-Grade"
+    note: "Creados documentos del Data Room para inversores en docs/investor/ (company_profile.md, market_sizing.md, compliance_roadmap.md, benchmarks.md) completando el Plan Maestro Consolidado."
+    branch: main
+    date: "2026-08-03T00:56:00Z"
+
   - id: C064
     hash: HEAD
     intent: "Plan Maestro de Documentación Investor-Grade y Auditoría de Arquitectura de bgustforge"
