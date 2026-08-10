@@ -94,6 +94,11 @@ enum Command {
         #[arg(long)]
         problem: Option<String>,
     },
+    /// Run bgustforge inference chat prompt
+    ForgeInference {
+        #[arg(long, default_value = "Explicar la arquitectura de bgustforge")]
+        prompt: String,
+    },
     /// Stop all daemons started by `bgustcli up`
     Stop,
     /// Manage the session master key and encrypted files
@@ -119,6 +124,7 @@ async fn main() -> Result<()> {
         Command::Qlora { rank, alpha, lr } => api::qlora(rank, alpha, lr).await,
         Command::MoeStream { experts, top_k } => api::moe_stream(experts, top_k).await,
         Command::Swarm { profile, task_id, problem } => api::swarm(&profile, &task_id, problem.as_deref()).await,
+        Command::ForgeInference { prompt } => api::forge_inference(&prompt).await,
         Command::Simulate {
             iterations,
             success_rate,

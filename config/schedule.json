@@ -1,0 +1,29 @@
+{
+  "jobs": [
+    {
+      "name": "tasas_bcv",
+      "url": "https://www.bcv.org.ve/",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+      "windows": [
+        {
+          "name": "AM",
+          "start": "09:00",
+          "end": "12:59"
+        },
+        {
+          "name": "PM",
+          "start": "13:00",
+          "end": "18:00"
+        }
+      ],
+      "extract_prompt": "Extrae el valor numérico de venta oficial del Dólar (USD) y del Euro (EUR) según el Banco Central de Venezuela en un JSON estructurado con claves 'USD' y 'EUR'.",
+      "output_path": "downloads/bcv_rates.json"
+    }
+  ]
+}
