@@ -2,14 +2,26 @@
 members = [
     "bgust-common",
     "bgustcli",
-    "bgustscraper",
-    "bgustcrawler",
-    "bgustserver", "bgustengineer", "bgusttrainer",
-    "bgustflow", "bgustsimulator", "bgustforge", "bgustalgorithms", "bgustswarm", "bgustui",
+    "bgustserver",
+    "bgustengineer",
+    "bgusttrainer",
+    "bgustflow",
+    "bgustsimulator",
+    "bgustforge",
+    "bgustalgorithms",
+    "bgustswarm",
+    "bgustinfer",
 ]
 exclude = [
+    "bgustui",
+    "bgustscraper",
+    "bgustcrawler",
     "bgustdown",
     "bgustreadimg",
+    "bgustforge-ui",
+    "bgustcode",
+    "bgust-blueprint",
+    "bgustlms",
 ]
 resolver = "2"
 

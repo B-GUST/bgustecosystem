@@ -2,35 +2,61 @@
 /venv/
 .DS_Store
 *.log
+.bgust-pids
+/logs/
+/downloads/
+/config/schedule.json
+AUDITORIA_ECOSISTEMA_BGUST.md
 
-# Microservicios locales (repositorios independientes)
+# Microservicios y productos locales (repositorios independientes)
+/bgust-blueprint/
+/bgust-common/
+/bgust-control-center/
+/bgust-platform/
+/bgustalgorithms/
+/bgustcli/
+/bgustcode/
 /bgustcrawler/
 /bgustdown/
 /bgustdown-landing/
 /bgustengineer/
 /bgustflow/
+/bgustforge/
+/bgustforge-ui/
+/bgustinfer/
+/bgustlms/
 /bgustreadimg/
+/bgustreadimg-landing/
 /bgustscraper/
 /bgustserver/
 /bgustsimulator/
+/bgustswarm/
 /bgusttrainer/
 /bgustui/
-/bgustforge/
 
-# Directorios de uso local exclusivo
+# Directorios de uso local exclusivo y memoria de agentes
 /.GCC/
-/docs/
+/docs/plans/
+/docs/book-en/book/
+/docs/book-es/book/
+/docs/architecture_audit_bgustforge.md
+/docs/server_audit.md
+/SKILL.md
 /.aiyoucli/
 /.claude/
 /AGENTS.md
 /CLAUDE.md
 /GEMINI.md
+/MEMORY.md
 /skills-lock.json
-/bgustreadimg-landing/
 
 # Secrets and credentials
 /secrets/
 *.pem
 *.key
-credentials
+*.p12
+*.pfx
+credentials*
 .env
+.env.*
+!.env.example
