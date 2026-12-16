@@ -1141,9 +1141,6 @@ name = "bgustengineer"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "aws-config",
- "aws-sdk-s3",
- "hf-hub",
  "polars",
  "rdkafka",
  "serde",
@@ -1151,8 +1148,6 @@ dependencies = [
  "surrealdb",
  "tokenizers",
  "tokio",
- "tokio-util",
- "uuid",
 ]
 
 [[package]]
@@ -1163,14 +1158,11 @@ dependencies = [
  "axum 0.7.9",
  "bgust-common",
  "petgraph 0.6.5",
- "polars",
- "rdkafka",
  "reqwest 0.11.27",
  "serde",
  "serde_json",
  "serde_yaml",
  "surrealdb",
- "tokenizers",
  "tokio",
  "tower-http 0.5.2",
  "tracing",
@@ -1187,10 +1179,7 @@ dependencies = [
  "anyhow",
  "axum 0.7.9",
  "bgust-common",
- "bgustinfer",
  "bollard",
- "memmap2 0.9.10",
- "rayon",
  "reqwest 0.11.27",
  "serde",
  "serde_json",
@@ -1283,10 +1272,8 @@ dependencies = [
  "axum 0.7.9",
  "bgust-common",
  "rand 0.8.6",
- "rdkafka",
  "serde",
  "serde_json",
- "surrealdb",
  "tokio",
  "tower-http 0.5.2",
  "utoipa",
@@ -1301,11 +1288,9 @@ dependencies = [
  "axum 0.7.9",
  "bgust-common",
  "chrono",
- "jsonwebtoken 9.3.1",
- "rand 0.8.6",
+ "reqwest 0.11.27",
  "serde",
  "serde_json",
- "surrealdb",
  "tokio",
  "tower-http 0.5.2",
  "tracing",
@@ -4266,23 +4251,6 @@ name = "hexf-parse"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dfa686283ad6dd069f105e5ab091b04c62850d3e4cf5d67debad1933f55023df"
-
-[[package]]
-name = "hf-hub"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2b780635574b3d92f036890d8373433d6f9fc7abb320ee42a5c25897fc8ed732"
-dependencies = [
- "dirs",
- "indicatif",
- "log",
- "native-tls",
- "rand 0.8.6",
- "serde",
- "serde_json",
- "thiserror 1.0.69",
- "ureq",
-]
 
 [[package]]
 name = "hkdf"
@@ -10240,7 +10208,6 @@ dependencies = [
  "base64 0.22.1",
  "flate2",
  "log",
- "native-tls",
  "once_cell",
  "rustls 0.23.40",
  "rustls-pki-types",
