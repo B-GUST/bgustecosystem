@@ -1288,10 +1288,12 @@ dependencies = [
  "clap",
  "crc32fast",
  "memmap2 0.9.10",
+ "safetensors 0.4.5",
  "serde",
  "serde_json",
  "tempfile",
  "thiserror 2.0.18",
+ "tokenizers",
  "tracing",
 ]
 
