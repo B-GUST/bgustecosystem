@@ -5,6 +5,8 @@
 .bgust-pids
 /logs/
 /downloads/
+/models/
+/.metrics/
 /config/schedule.json
 AUDITORIA_ECOSISTEMA_BGUST.md
 
