@@ -1280,6 +1280,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "bgustssm"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "cc",
+ "clap",
+ "crc32fast",
+ "memmap2 0.9.10",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.18",
+ "tracing",
+]
+
+[[package]]
 name = "bgustswarm"
 version = "0.1.0"
 dependencies = [
