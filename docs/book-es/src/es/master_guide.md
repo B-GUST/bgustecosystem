@@ -1,6 +1,6 @@
 # Guía Maestra del Ecosistema B-GUST (Documentación Ejecutiva y Auditoría)
 
-Para consultar la documentación completa de auditoría e inversión, puedes revisar el documento oficial en [`docs/master_ecosystem_guide_and_architecture.md`](file:///home/august/code/bgustecosystem/docs/master_ecosystem_guide_and_architecture.md).
+Para consultar la documentación completa de auditoría e inversión, puedes revisar el documento oficial en [`docs/master_ecosystem_guide_and_architecture.md`](../../../master_ecosystem_guide_and_architecture.md).
 
 ---
 

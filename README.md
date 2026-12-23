@@ -30,22 +30,24 @@ flowchart TD
 ```
 
 ### 1. Ingesta y ETL Semántica
-*   **[bgustscraper](file:///home/august/code/bgustecosystem/bgustscraper):** Motor de scraping semántico avanzado que integra inteligencia de lenguaje local para la validación ética y legal.
-*   **[bgustcrawler](file:///home/august/code/bgustecosystem/bgustcrawler):** Rastreador de red de alto rendimiento diseñado para descubrir y mapear dependencias y recursos.
-*   **[bgustdown](file:///home/august/code/bgustecosystem/bgustdown):** Gestor optimizado de descarga asíncrona de archivos y flujos de datos.
-*   **[bgustreadimg](file:///home/august/code/bgustecosystem/bgustreadimg):** Servicio de visión artificial y OCR estructurado para extraer información de documentos escaneados.
+*   **[bgustscraper](./bgustscraper):** Motor de scraping semántico avanzado con caché local `redb`, clustering K-Means y validación de políticas.
+*   **[bgustcrawler](./bgustcrawler):** Rastreador de red de alto rendimiento con Redpanda/Kafka, filtro de Bloom y almacenamiento en MinIO/S3.
+*   **[bgustdown](./bgustdown):** Conversor nativo de documentos de oficina (DOCX, ODT, XLSX, CSV, PDF) a Markdown limpio para datasets (Rust + NAPI + MCP).
+*   **[bgustreadimg](./bgustreadimg):** Servicio de visión artificial y OCR estructurado (Sauvola $O(N)$ + ONNX Runtime / PP-OCRv5) para extraer información de documentos escaneados.
 
 ### 2. Procesamiento, Algoritmos y Orquestación
-*   **[bgustalgorithms](file:///home/august/code/bgustecosystem/bgustalgorithms):** Microservicio dedicado que aloja 13 algoritmos analíticos puros no-neuronales (BFS, DFS, Greedy, PriorityQueue, PageRank, HMM Viterbi, Regresión Lineal/Logística, Coseno, Sentimiento Léxico, Nash, Monte Carlo, MoE Streamer).
-*   **[bgustflow](file:///home/august/code/bgustecosystem/bgustflow):** Orquestador de flujos de trabajo en grafos dirigidos orientados a estado (State Graphs) con ejecutor de prioridad `BinaryHeap`.
-*   **[bgustengineer](file:///home/august/code/bgustecosystem/bgustengineer):** Microservicio para generación automatizada de código y refactorización.
+*   **[bgustalgorithms](./bgustalgorithms):** Microservicio dedicado que aloja 13 algoritmos analíticos puros no-neuronales (BFS, DFS, Greedy, PriorityQueue, PageRank, HMM Viterbi, Regresión Lineal/Logística, Coseno, Sentimiento Léxico, Nash, Monte Carlo, MoE Streamer).
+*   **[bgustflow](./bgustflow):** Orquestador de flujos de trabajo en grafos dirigidos orientados a estado (State Graphs) con ejecutor de prioridad `BinaryHeap`.
+*   **[bgustengineer](./bgustengineer):** Microservicio para generación automatizada de código y refactorización.
 
-### 3. Entrenamiento, Forja y Servicio
-*   **[bgusttrainer](file:///home/august/code/bgustecosystem/bgusttrainer):** Módulo para Deep Learning (BERT, Mamba, ISA, DQN), fine-tuning con gradientes manuales QLoRA y offloading asíncrono a RAM de optimizadores.
-*   **[bgustforge](file:///home/august/code/bgustecosystem/bgustforge):** Forja de modelos, traductores isomórficos de embeddings y recetas de destilación.
-*   **[bgustserver](file:///home/august/code/bgustecosystem/bgustserver):** API Gateway central y servidor de inferencia de baja latencia con bus Redpanda/Kafka.
-*   **[bgustsimulator](file:///home/august/code/bgustecosystem/bgustsimulator):** Entorno de diagnóstico y estimación estocástica de costos de tokens.
-*   **[bgustcli](file:///home/august/code/bgustecosystem/bgustcli):** Orquestador CLI interactivo (`bgustcli up --interactive`, `bgustcli status`, `bgustcli qlora`, `bgustcli moe-stream`).
+### 3. Entrenamiento, Destilación, Inferencia y Servicio
+*   **[bgustssm](./bgustssm):** Motor minimalista en Rust + C11/SIMD (AVX-512/AVX2) + CUDA para modelos Mamba-2, Hybrid SSM y Reversible SSM (`.bssm`) con memoria de estado constante $O(1)$, paginación 3-tier (`WeightPager`) y suite de evaluación `bgustssm eval`.
+*   **[bgusttrainer](./bgusttrainer):** Pipeline de destilación MOHAWK Transformer → Reversible Mamba-2 (`bgust_distill`), cuantización `Q4_0`/`Q8_0` y seguimiento MLOps nativo en SurrealDB (`mlops_runs`, `mlops_metrics`, `mlops_model_versions`).
+*   **[bgustinfer](./bgustinfer):** Servidor de inferencia OpenAI-compatible conectado a `bgustssm` y MinIO (`bgust-models`).
+*   **[bgustforge](./bgustforge):** Forja de modelos, traductores isomórficos de embeddings y recetas de destilación.
+*   **[bgustserver](./bgustserver):** API Gateway central con seguridad AES-256-GCM/JWT y bus Redpanda/Kafka.
+*   **[bgustsimulator](./bgustsimulator):** Entorno de diagnóstico y estimación estocástica de costos de tokens.
+*   **[bgustcli](./bgustcli):** Orquestador CLI interactivo (`bgustcli up --interactive`, `bgustcli status`, `bgustcli qlora`, `bgustcli moe-stream`).
 
 ---
 
@@ -77,18 +79,16 @@ cargo build --release
 
 ---
 
-## 📄 Licencia y Transición a BSL 1.1
+## 📄 Licenciamiento (Dual Open Source + Comercial)
 
-A partir de la versión `0.2.0` (o equivalentes de transición para cada componente), el ecosistema **bgustecosystem** y sus microservicios dejan de utilizar la licencia MIT y adoptan la **Business Source License 1.1 (BSL 1.1)**. 
+El ecosistema **B-GUST** se distribuye bajo un esquema abierto diseñado para facilitar la adopción comunitaria y académica con atribución obligatoria ([NOTICE](./NOTICE)), junto con licenciamiento comercial para despliegues propietarios o SaaS sin copyleft ([COMMERCIAL_LICENSE.md](./COMMERCIAL_LICENSE.md)):
 
-Este cambio está diseñado para proteger a los creadores (**Benito August / B-GUST**) de abusos comerciales a gran escala, permitiendo al mismo tiempo el acceso público al código fuente, su modificación y distribución para todos los fines de desarrollo y pruebas no productivas, así como para uso comercial en pequeña escala (entidades con un máximo de 5 empleados e ingresos brutos anuales menores a $100,000 USD).
+*   **Plataforma y servicios del ecosistema** (este repositorio y microservicios): **Dual GNU AGPL-3.0** ([LICENSE](./LICENSE)) **+ Licencia Comercial B-GUST** ([COMMERCIAL_LICENSE.md](./COMMERCIAL_LICENSE.md)).
+*   **Librerías y motor core** (`bgustssm`, `bgust-common`, `bgustcli`): **Apache License 2.0 + NOTICE** (adopción abierta con atribución obligatoria).
+*   **Repositorios publicados previamente** (`bgustdown`, `bgustreadimg`, `bgustcrawler`, `bgustscraper`): mantienen su **Business Source License 1.1 (BSL-1.1)** original (fecha de cambio a Apache-2.0: 12 de julio de 2030).
+*   **Versiones históricas (`<= 0.1.x`)**: conservan su licencia MIT original en [LICENSE-MIT](./LICENSE-MIT).
 
-Los términos de la licencia BSL 1.1 estipulan que el software se convertirá automáticamente en código de código abierto bajo la licencia **Apache License, Version 2.0** a los 4 años de su lanzamiento (Fecha de cambio: 12 de Julio de 2030).
-
-Las versiones anteriores (versiones `0.1.x` e inferiores) siguen estando licenciadas bajo los términos de la licencia MIT original, preservada en los archivos [LICENSE-MIT](file:///home/august/code/bgustecosystem/LICENSE-MIT) de cada directorio.
-
-Para más detalles, consulta el archivo [LICENSE](file:///home/august/code/bgustecosystem/LICENSE).
-Para cualquier consulta o solicitud de licencia comercial comercial a gran escala, puedes contactarnos en:
+Para solicitudes de licencia comercial, soporte o acuerdos empresariales:
 *   **Sitio Web:** [bgustops.com](https://bgustops.com)
 *   **Correo Electrónico:** [services@bgustops.com](mailto:services@bgustops.com)
 

@@ -1,0 +1,74 @@
+B-GUST Ecosystem — Modular local-first AI platform, SSM distillation/inference
+engine (`bgustssm`), training (`bgusttrainer`), and orchestration suite.
+
+Copyright (c) 2026 Benito August (B-GUST, https://bgustops.com)
+
+This product includes software and/or design references developed by third parties.
+The following attribution notices are provided for informational purposes only and
+do not modify the license under which the B-GUST Ecosystem is distributed (dual
+AGPL-3.0 / B-GUST Commercial License for platform repositories, Apache-2.0 for
+core libraries, and BSL-1.1 for historical public repositories; see LICENSE and
+COMMERCIAL_LICENSE.md). Attribution is mandatory under all options: keep this
+NOTICE file and any THIRD_PARTY_LICENSES.md file intact.
+
+Project / copyright owner
+-------------------------
+B-GUST Ecosystem
+  Copyright (c) 2026 Benito August (B-GUST Ecosystem, https://bgustops.com)
+  Dual-licensed: AGPL-3.0 for community/academic/open-source use, or the
+  B-GUST Commercial License for proprietary/closed-source/SaaS use without
+  copyleft (see LICENSE and COMMERCIAL_LICENSE.md).
+
+Third-party references and design inspirations
+----------------------------------------------
+1. ik_llama.cpp (https://github.com/ikawrakow/ik_llama.cpp) — MIT
+   Reference for IQ4_XS/IQ4_KS quantization, SIMD AVX-512 kernels, and benchmark baseline.
+   No code copied; used as reference only.
+
+2. Colibri (https://github.com/JustVugg/colibri) — Apache-2.0
+   Architectural inspiration: 3-tier paging (VRAM / RAM / NVMe mmap), Int4 cache-friendly
+   layout, minimalist C core. bgustssm's WeightPager is inspired by Colibri's design.
+
+3. MOHAWK (arXiv:2408.10189, goombalab/MOHAWK) — Apache-2.0
+   Progressive 3-stage distillation recipe (Matrix -> Hidden State -> End-to-End KL)
+   used for Mamba-2 distillation.
+
+4. MambaInLlama (https://github.com/jxiw/MambaInLlama) — Apache-2.0
+   Transfer recipe (Q,K,V) -> (C,B,X) and hybrid distillation (Phase 3).
+
+5. state-spaces/mamba (https://github.com/state-spaces/mamba) — Apache-2.0 / BSD-like
+   Mathematical reference for Mamba-1/Mamba-2 (S6/SSD) and pretrained weights used for
+   validation. No endorsement implied.
+
+6. tokenizers (https://github.com/huggingface/tokenizers) — Apache-2.0
+   BPE tokenization used by the bgustssm CLI and eval harness.
+
+7. Promptfoo (https://github.com/promptfoo/promptfoo) — MIT
+   Design inspiration for the declarative `bgustssm eval` suites
+   (assertions, pass-rate gates, deterministic/safety/repetition/SLA checks).
+   No code copied; used as reference only.
+
+8. SurrealDB (https://github.com/surrealdb/surrealdb) — Apache-2.0
+   Multi-model datastore backing the `mlops_*` tracking tables and the
+   thesis table exporter (`scripts/export_thesis_tables.py`).
+
+9. MinIO (https://github.com/minio/minio) — AGPL-3.0
+   S3-compatible object storage for `.bssm` model artifacts (`minio_uri`
+   column of `mlops_model_versions`).
+
+10. Redpanda (https://github.com/redpanda-data/redpanda) — BSL-1.1
+    Kafka-compatible streaming backbone for the Ecosystem event pipeline
+    (`bgust up` service list). No code copied; used as a service dependency.
+
+Rust crates (dependency tree, MIT / Apache-2.0 dual-licensed unless noted):
+  - memmap2 — zero-copy mmap of the .bssm container
+  - cc — compilation of C11/CUDA kernels in build.rs
+  - crc32fast — CRC32 integrity verification of .bssm header and tensors
+  - tokenizers — BPE tokenization (Apache-2.0)
+  - anyhow, clap, serde, serde_json, thiserror, tracing — application/runtime crates
+  - tempfile — dev-dependency for the test suite
+
+Each third-party component retains its own license and copyright as stated above.
+bgustssm does not include source code copied from ik_llama.cpp, Colibri, MOHAWK,
+MambaInLlama, state-spaces/mamba, or tokenizers; it is inspired by and references
+their designs and recipes.

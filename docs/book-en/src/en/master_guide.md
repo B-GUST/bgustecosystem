@@ -1,6 +1,6 @@
 # B-GUST Ecosystem Master Guide (Executive & Audit Documentation)
 
-For full audit and investor documentation, consult the official document at [`docs/master_ecosystem_guide_and_architecture.md`](file:///home/august/code/bgustecosystem/docs/master_ecosystem_guide_and_architecture.md).
+For full audit and investor documentation, consult the official document at [`docs/master_ecosystem_guide_and_architecture.md`](../../../master_ecosystem_guide_and_architecture.md).
 
 ---
 

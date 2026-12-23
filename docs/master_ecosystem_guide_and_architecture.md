@@ -25,7 +25,7 @@
 ## 2. Ubicación y Estructura del CLI (`bgustcli`)
 
 El cliente de orquestación **`bgustcli`** se encuentra almacenado como un crate totalmente independiente y desacoplado en la ruta:
-📁 [`/home/august/code/bgustecosystem/bgustcli`](file:///home/august/code/bgustecosystem/bgustcli)
+📁 [`./bgustcli`](../bgustcli)
 
 ### **Estructura Interna de `bgustcli`**:
 ```
@@ -173,7 +173,7 @@ source $HOME/.cargo/env
 
 ### **Paso 2: Compilación del Ecosistema Completo**
 ```bash
-cd /home/august/code/bgustecosystem
+cd "$BGUST_ROOT" # e.g., ./bgustecosystem
 
 # Compilación optimizada para producción
 cargo build --release

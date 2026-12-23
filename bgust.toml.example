@@ -1,0 +1,87 @@
+# =====================================================================
+# bgust.toml.example — Configuración portable por perfil de hardware
+# Ecosistema B-GUST · bgust-common · Paso 0.2 del diseño D019
+# =====================================================================
+# Copia este archivo como `bgust.toml` en la raíz de tu despliegue (o
+# pásalo explícito con BgustProfile::load_from_path_or_env(Some(ruta)))
+# y ajústalo a tu máquina. Todos los valores tienen por defecto el
+# preset base, así que puedes empezar comentando líneas enteras.
+#
+# Precedencia (de mayor a menor):
+#   1. Variables de entorno:
+#        BGUST_PROFILE      (preset base)
+#        BGUST_DEVICE       (cpu | cuda)
+#        BGUST_VRAM_MIB     (entero sin signo)
+#        BGUST_RAM_MIB      (entero sin signo)
+#        MODELS_DIR         (con expansión ~ / $HOME / $XDG_*)
+#        SURREALDB_ENDPOINT
+#        MINIO_ENDPOINT
+#   2. Valores explícitos de la sección [profile] de este archivo.
+#   3. Valores por defecto incorporados del preset seleccionado.
+#
+# Formato TOML soportado por el parser ligero de bgust-common (Rust
+# puro, sin crate `toml`, para compilar 100% offline):
+#   - secciones [nombre] — solo se lee [profile]; otras secciones se
+#     ignoran (reservadas para futuros pasos de D019);
+#   - cadenas "básicas" (escapes: \n \t \r \" \\) o 'literales';
+#   - enteros con separador de miles opcional (p. ej. 16_384);
+#   - arrays de cadenas en una sola línea (["a", "b"], con coma
+#     final permitida);
+#   - comentarios `#` de línea completa o al final de la línea.
+#   NO se soportan: arrays multilínea, tablas anidadas [a.b],
+#   booleanos ni fechas (este archivo no los necesita).
+# =====================================================================
+
+[profile]
+# Preset de hardware base:
+#   cpu_only          → CPU, 0 MiB VRAM, 8 GiB RAM, 4 hilos, q4_0
+#   laptop_6gb        → CUDA, 6 GiB VRAM, 16 GiB RAM, 8 hilos, q4_0
+#   workstation_16gb  → CUDA, 16 GiB VRAM, 32 GiB RAM, 16 hilos, q8_0
+#   server_24gb       → CUDA, 24 GiB VRAM, 64 GiB RAM, 32 hilos, q8_0
+#   custom            → base conservadora (CPU, 8 GiB, 4 hilos, q4_0,
+#                       sin servicios) que tú sobrescribes abajo.
+# Si se omite, se asume `custom`.
+preset = "laptop_6gb"
+
+# Dispositivo de cómputo: "cpu" | "cuda".
+device = "cuda"
+
+# VRAM dedicada a modelos, en MiB (0 si no hay GPU dedicada).
+vram_mib = 6144
+
+# RAM del sistema en MiB (presupuesto de memoria del ecosistema).
+ram_mib = 16384
+
+# Hilos de CPU reservados para inferencia/entrenamiento (mínimo 1).
+threads = 8
+
+# Cuantización de los pesos: "q4_0" | "q8_0" | "f32".
+quant = "q4_0"
+
+# Directorio raíz de los pesos (GGUF, etc.). Soporta expansión de:
+#   ~, $HOME, ${HOME}
+#   $XDG_DATA_HOME / $XDG_CACHE_HOME / $XDG_CONFIG_HOME
+#     (con sus valores por defecto XDG — ~/.local/share, ~/.cache,
+#     ~/.config — cuando la variable no está definida o es relativa)
+# Sin valor, se usa $XDG_DATA_HOME/bgust/models. Nada de rutas
+# personales absolutas: el mismo archivo viaja entre máquinas.
+models_dir = "$XDG_DATA_HOME/bgust/models"
+
+# Endpoint de SurrealDB (host:puerto o URL ws(s)://).
+# Por defecto: el puerto canónico de bgust_common::config.
+surrealdb_endpoint = "127.0.0.1:8001"
+
+# Endpoint de MinIO (object store de pesos y artefactos).
+minio_endpoint = "http://localhost:9000"
+
+# URL de MLflow (telemetría de experimentos). Opcional: coméntala
+# para desactivar el reporte (el campo queda en `None`).
+# mlflow_url = "http://localhost:5000"
+
+# Microservicios que el orquestador arranca en este perfil. Nombres
+# alineados con los puertos canónicos de bgust_common::config:
+#   infer, ui, flow, swarm, forge, algorithms, scraper, simulator,
+#   server.
+# Cada preset trae su propio conjunto por defecto; el de laptop_6gb
+# prioriza inferencia local + interfaz.
+enabled_services = ["infer", "ui"]
