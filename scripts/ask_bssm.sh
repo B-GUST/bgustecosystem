@@ -81,10 +81,12 @@ fi
 # Auto-select the best available distilled model if --model was omitted
 if [[ -z "$MODEL" ]]; then
     for candidate in \
+        "$ROOT_DIR/models/qwen2.5-0.5b-hybrid12-q8.bssm" \
+        "$ROOT_DIR/models/qwen2.5-0.5b-hybrid12-iq4xs.bssm" \
         "/tmp/smollm2-135m-hybrid18-iq4xs-imatrix.bssm" \
         "/tmp/smollm2-135m-mohawk-hybrid18-q8.bssm" \
-        "$ROOT_DIR/models/smollm2-135m-revmamba2-q4.bssm" \
-        "$ROOT_DIR/models/qwen2.5-0.5b-revmamba2-q4.bssm"; do
+        "$ROOT_DIR/models/qwen2.5-0.5b-revmamba2-q4.bssm" \
+        "$ROOT_DIR/models/smollm2-135m-revmamba2-q4.bssm"; do
         if [[ -f "$candidate" ]]; then
             MODEL="$candidate"
             break

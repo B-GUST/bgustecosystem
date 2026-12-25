@@ -35,8 +35,10 @@ Distilled from `SmolLM2-135M-Instruct` (`Q8_0`, 32 × 64 balanced corpus, Surrea
 
 | Architecture | SurrealDB `run_id` | PPL ↓ | Top-1 Agree ↑ | Top-5 Agree ↑ | O(1) Arena | Throughput (RTX 4050) | CPU vs CUDA `mean_nll` Δ |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Pure Mamba-2 (`v3`) | `51b86ddb` | 504.93 | 31.7% | 58.5% | 2.50 MiB | 350.6 tok/s | — |
-| **Hybrid 1:8 GQA-SWA (`W=512`, RoPE NeoX)** | **`3820a06d`** | **358.57 (-29.0%)** | **35.2% (+3.5 pp)** | **62.1% (+3.6 pp)** | **4.75 MiB** | **327–433 tok/s** | **`2.6e-7`** |
+| Pure Mamba-2 (`SmolLM2-135M v3`) | `51b86ddb` | 504.93 | 31.7% | 58.5% | 2.50 MiB | 350.6 tok/s | — |
+| Hybrid 1:8 GQA-SWA (`SmolLM2-135M`, no L0 anchor) | `3820a06d` | 358.57 (-29.0%) | 35.2% | 62.1% | 4.75 MiB | 327–433 tok/s | `2.6e-7` |
+| **Hybrid 1:2 GQA-SWA (`Qwen2.5-0.5B`, L0 anchor + NL corpus, `Q8_0`)** | **`26699fa0`** | **13.45 (-96.2%)** | **74.1%** | **95.7%** | **8.62 MiB** | **133.7 tok/s** | — |
+| **Hybrid 1:2 GQA-SWA (`Qwen2.5-0.5B`, `IQ4_XS + imatrix`, 290.9 MiB)** | **`26699fa0`** | **16.72** | **74.1%** | **95.7%** | **8.62 MiB** | **109.3 tok/s** (`61.5 tok/s` Split 16/8) | — |
 
 *Note*: Both models passed `bgustssm eval` `100%` (`5/5`) with strict constant O(1) state memory (`state_memory_constant = true`).
 
