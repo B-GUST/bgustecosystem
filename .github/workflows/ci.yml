@@ -1,0 +1,69 @@
+# CI del ecosistema B-GUST — Fase 5 (CI/CD, seguridad y créditos)
+# Jobs: rust-check-test, clippy, python-tests, hygiene, gitleaks.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-check-test:
+    name: rust-check-test (cargo test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo test del workspace (sin bgustui)
+        run: cargo test --workspace --exclude bgustui
+
+  clippy:
+    name: clippy (bgustssm, bgustcli)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo clippy -D warnings
+        run: cargo clippy -p bgustssm -p bgustcli --no-deps --all-targets -- -D warnings
+
+  python-tests:
+    name: python-tests (unittest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: unittest del exportador de tablas de tesis
+        run: python3 -m unittest scripts/test_export_thesis_tables.py
+
+  hygiene:
+    name: hygiene (higiene del ecosistema)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: check_ecosystem_hygiene.py
+        run: python3 scripts/check_ecosystem_hygiene.py
+
+  gitleaks:
+    name: gitleaks (escaneo de secretos)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
