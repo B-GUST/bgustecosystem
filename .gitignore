@@ -67,3 +67,21 @@ credentials*
 # Python bytecode
 __pycache__/
 *.py[cod]
+
+# Security, local tooling, and model artifacts
+.aiyoucli/
+.GCC/
+.agents/
+.claude/
+.gemini/
+.metrics/
+AGENT.md
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+*.bssm
+*.gguf
+*.safetensors
+hf-release/
+models/
+target/

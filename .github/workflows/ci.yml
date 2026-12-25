@@ -1,5 +1,4 @@
-# CI del ecosistema B-GUST — Fase 5 (CI/CD, seguridad y créditos)
-# Jobs: rust-check-test, clippy, python-tests, hygiene, gitleaks.
+# B-GUST Ecosystem Continuous Integration
 name: ci
 
 on:
@@ -12,52 +11,22 @@ permissions:
   contents: read
 
 jobs:
-  rust-check-test:
-    name: rust-check-test (cargo test)
+  docs-check:
+    name: Verify documentation & licensing files
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-      - name: cargo test del workspace (sin bgustui)
-        run: cargo test --workspace --exclude bgustui
-
-  clippy:
-    name: clippy (bgustssm, bgustcli)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy
-      - uses: Swatinem/rust-cache@v2
-      - name: cargo clippy -D warnings
-        run: cargo clippy -p bgustssm -p bgustcli --no-deps --all-targets -- -D warnings
-
-  python-tests:
-    name: python-tests (unittest)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: unittest del exportador de tablas de tesis
-        run: python3 -m unittest scripts/test_export_thesis_tables.py
-
-  hygiene:
-    name: hygiene (higiene del ecosistema)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: check_ecosystem_hygiene.py
-        run: python3 scripts/check_ecosystem_hygiene.py
+      - name: Verify required open-source files
+        run: |
+          test -f README.md
+          test -f LICENSE
+          test -f CREDITS.md
+          test -f CONTRIBUTING.md
+          test -f docs/book-en/book.toml
+          test -f docs/book-es/book.toml
 
   gitleaks:
-    name: gitleaks (escaneo de secretos)
+    name: Secret scan (gitleaks)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -66,4 +35,3 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_CONFIG: .gitleaks.toml

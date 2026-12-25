@@ -23,7 +23,7 @@ B-GUST Commercial License** (ver [`LICENSE`](./LICENSE) y
 | vLLM | https://github.com/vllm-project/vllm | Apache-2.0 | Inspiración de PagedAttention (`paged_kv_cache.rs`) en el servidor `bgustinfer`; línea base de benchmarks. |
 | Burn | https://github.com/tracel-ai/burn | MIT OR Apache-2.0 | Framework de tensores / Deep Learning en Rust del NLP Core. |
 | PaddleOCR | https://github.com/PaddlePaddle/PaddleOCR | Apache-2.0 | Modelos PP-OCRv5 (vía ONNX Runtime) del OCR estructurado de `bgustreadimg`. |
-| SurrealDB | https://github.com/surrealdb/surrealdb | BSL-1.1 (core) / Apache-2.0 y MIT (SDKs) | Datastore multi-modelo de las tablas `mlops_*` y del exportador `scripts/export_thesis_tables.py`. |
+| SurrealDB | https://github.com/surrealdb/surrealdb | BSL-1.1 (core) / Apache-2.0 y MIT (SDKs) | Datastore multi-modelo de las tablas `mlops_*` del ecosistema. |
 | MinIO | https://github.com/minio/minio | AGPL-3.0 (servidor) / Apache-2.0 (SDKs) | Object store S3-compatible de pesos y artefactos `.bssm` (`minio_uri` en `mlops_model_versions`). |
 
 ## Notas de licencias
@@ -59,7 +59,7 @@ Detalle completo en [`NOTICE`](./NOTICE) y en los `Cargo.toml` /
 | Playwright, Puppeteer-Extra-Plugin-Stealth, Cloudscraper, Turndown, Node.js | Licencias propias upstream | Navegación dinámica, evasión y conversión HTML→Markdown del pipeline de ingesta. |
 | SmolLM2-135M-Instruct, Qwen | Licencias de modelo upstream | Modelo ligero de análisis de cumplimiento y referencia arquitectónica del NLP Core. |
 | Unsloth | Apache-2.0 | Inspiración de QLoRA NF4, *manual backward pass* y offloading del optimizador AdamW. |
-| Gemini CLI, GCC (aiyou-invest/gcc) | Licencias propias upstream | Herramientas de desarrollo asistido por IA (no se redistribuyen con el ecosistema). |
+| DeepSeek-R1 (GRPO) | MIT | Referencia algorítmica para Group Relative Policy Optimization (`rl_grpo.rs` en `bgusttrainer`). |
 
 ---
 

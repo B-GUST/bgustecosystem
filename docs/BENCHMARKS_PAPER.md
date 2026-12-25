@@ -1,8 +1,6 @@
 # B-GUST Ecosystem — Paper & Thesis Benchmark Ledger
 
-> **Purpose**: Single reproducible source of truth for academic publications, thesis tables, and engineering regression gates covering `bgusttrainer` (MOHAWK Rust/Burn distiller), `bgustssm` (Rust + C11 AVX-512 + CUDA `sm_89` inference engine), and `bgustinfer` (O(1) neural state & hot-swap serving).
->
-> Live SurrealDB tables (`mlops_runs`, `mlops_metrics`, `mlops_evals`, `mlops_perplexity`) can be exported directly to Markdown/LaTeX via [`scripts/export_thesis_tables.py`](../scripts/export_thesis_tables.py).
+> **Purpose**: Single reproducible source of truth for engineering benchmarks and academic references covering `bgusttrainer` (MOHAWK Rust/Burn distiller), `bgustssm` (Rust + C11 AVX-512 + CUDA `sm_89` inference engine), and `bgustinfer` (O(1) neural state & hot-swap serving).
 
 ---
 
