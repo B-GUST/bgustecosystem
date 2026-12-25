@@ -223,6 +223,18 @@ CHECKOUT_RESP="$(curl -sf -X POST "${INFER_URL}/v1/state/checkout" \
   -d '{"branch":"e2e-bf16"}')"
 echo "State checkout: ${CHECKOUT_RESP}"
 
+PROFILE_RESP="$(curl -sf "${INFER_URL}/v1/context/profile" \
+  -H "Authorization: Bearer ${BGUST_API_TOKEN}")"
+echo "Context profile: ${PROFILE_RESP}"
+echo "$PROFILE_RESP" | grep -q '"recommended_action"'
+
+REAP_RESP="$(curl -sf -X POST "${INFER_URL}/v1/state/reap" \
+  -H "Authorization: Bearer ${BGUST_API_TOKEN}" \
+  -H "Content-Type: application/json" \
+  -d '{"memory_pressure":0.70}')"
+echo "State reap: ${REAP_RESP}"
+echo "$REAP_RESP" | grep -q '"memory_pressure"'
+
 METRICS_BODY="$(curl -sf "${INFER_URL}/metrics")"
 echo "$METRICS_BODY" | head -n 12
 echo "$METRICS_BODY" | grep -q '# TYPE '
