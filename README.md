@@ -1,6 +1,6 @@
 # B-GUST Ecosystem
 
-[![License](https://img.shields.io/badge/license-AGPL--3.0%20%7C%20Apache--2.0%20%7C%20Commercial-orange.svg)](./LICENSE) [![Rust](https://img.shields.io/badge/rust-1.85%2B-orange.svg)](https://www.rust-lang.org) [![GitHub](https://img.shields.io/badge/github-B--GUST%2Fbgustecosystem-181717.svg)](https://github.com/B-GUST/bgustecosystem) [![Docs](https://img.shields.io/badge/docs-mdBook-blue.svg)](https://bgustops.com/docs)
+[![License](https://img.shields.io/badge/license-AGPL--3.0%20%7C%20Apache--2.0%20%7C%20Commercial-orange.svg)](./LICENSE) [![Hugging Face Model](https://img.shields.io/badge/%F0%9F%A4%97%20Try%20Model-BGUST%2Fqwen2.5--0.5b--hybrid12--iq4xs--bssm-yellow.svg)](https://huggingface.co/BGUST/qwen2.5-0.5b-hybrid12-iq4xs-bssm) [![Rust](https://img.shields.io/badge/rust-1.85%2B-orange.svg)](https://www.rust-lang.org) [![GitHub](https://img.shields.io/badge/github-B--GUST%2Fbgustecosystem-181717.svg)](https://github.com/B-GUST/bgustecosystem) [![Docs](https://img.shields.io/badge/docs-mdBook-blue.svg)](https://bgustops.com/docs)
 
 **Local-First, Zero-Python AI Engineering Ecosystem built in 100% Rust, C11 AVX-512, and CUDA.**
 
@@ -8,14 +8,21 @@ B-GUST Ecosystem is a modular suite of open-source Rust crates for distilling Tr
 
 ---
 
-## Verified Benchmarks (RTX 4050 6 GiB + Ryzen 5 8645HS AVX-512)
+## Verified Benchmarks & Charts (RTX 4050 6 GiB + Ryzen 5 8645HS AVX-512)
+
+> **Try the Distilled Model on Hugging Face:** Download [`BGUST/qwen2.5-0.5b-hybrid12-iq4xs-bssm`](https://huggingface.co/BGUST/qwen2.5-0.5b-hybrid12-iq4xs-bssm) (`290.9 MiB`, `IQ4_XS` + `imatrix`, Apache-2.0) and run it locally with `cargo install bgustssm`.
+
+![bgustssm Inference Benchmarks — Execution Time, Throughput & Heterogeneous Split](https://huggingface.co/BGUST/qwen2.5-0.5b-hybrid12-iq4xs-bssm/resolve/main/assets/benchmark_execution.png)
+
+![MOHAWK Pure-Rust Distillation Quality, IQ4_XS Quantization & O(1) Memory Efficiency](https://huggingface.co/BGUST/qwen2.5-0.5b-hybrid12-iq4xs-bssm/resolve/main/assets/benchmark_quality_memory.png)
 
 | Metric | Engine / Module | Verified Result |
 |---|---|---|
-| **Hybrid-12 `IQ4_XS` Inference** | `bgustssm` (`qwen2.5-0.5b-hybrid12-iq4xs.bssm`) | **206.7 tok/s** (CUDA `sm_89`) · **171.6 tok/s** (AVX-512) · **305 MB** footprint |
+| **Hybrid 1:2 `IQ4_XS` Execution (128 tok)** | `bgustssm` ([`qwen2.5-0.5b-hybrid12-iq4xs.bssm`](https://huggingface.co/BGUST/qwen2.5-0.5b-hybrid12-iq4xs-bssm)) | **0.877 s / 145.9 tok/s** (CUDA `sm_89`) · **1.468 s / 87.2 tok/s** (Split 16G/8C) · **1.984 s / 64.5 tok/s** (AVX-512) · **290.9 MiB** · **8.62 MiB** $O(1)$ arena |
+| **Distillation Quality (Hybrid 1:2)** | `bgusttrainer` (`Qwen2.5-0.5B`) | **PPL 13.45 (`Q8_0`) / 16.72 (`IQ4_XS`)** (-96.2% vs Pure Mamba-2) · **74.1% Top-1 / 95.7% Top-5** teacher agreement |
+| **Heterogeneous Split (3.8B `Q4_0`)** | `bgustssm` (`Phi-3.5-mini`, 2.38 GiB) | **18.17 tok/s** Split 24G/8C (**37.2×** vs PCIe pager, 12 KB/tok bridge) · **29.56 tok/s** CUDA Resident (**60.3×**) |
 | **O(1) Layer-Wise Distillation RAM** | `bgusttrainer` (`SmolLM2-135M`, Burn 0.14 Wgpu) | **147.8 MiB** peak `RssShmem` (-55.1× vs unstreamed) · **1.33 GiB** VRAM |
 | **Neural State Hot-Swap & Suspension** | `bgustinfer` (BF16/FP16 snapshots + CRC32) | Zero-downtime model swap · Automatic idle-session disk suspension |
-| **Static VRAM Allocation** | `bgustssm` (`StaticVramArena`) | Fixed pre-allocated slabs with zero mid-inference fragmentation |
 
 See [`docs/BENCHMARKS_PAPER.md`](./docs/BENCHMARKS_PAPER.md) and the bilingual documentation at [bgustops.com/docs](https://bgustops.com/docs).
 
@@ -44,10 +51,17 @@ See [`docs/BENCHMARKS_PAPER.md`](./docs/BENCHMARKS_PAPER.md) and the bilingual d
 ## Quickstart
 
 ```bash
-# Install the inference engine or CLI directly from crates.io
+# 1. Install the inference engine directly from crates.io
 cargo install bgustssm
-cargo install bgustinfer
-cargo install bgustcli
+
+# 2. Download our distilled Hybrid Mamba-2 model from Hugging Face (290.9 MiB)
+hf download BGUST/qwen2.5-0.5b-hybrid12-iq4xs-bssm \
+  qwen2.5-0.5b-hybrid12-iq4xs.bssm tokenizer.json \
+  --local-dir ./bssm-demo
+
+# 3. Benchmark execution time & generate text locally (zero Python)
+bgustssm bench --model ./bssm-demo/qwen2.5-0.5b-hybrid12-iq4xs.bssm --steps 128 --device cpu
+bgustssm generate --model ./bssm-demo/qwen2.5-0.5b-hybrid12-iq4xs.bssm --tokenizer ./bssm-demo/tokenizer.json --prompt "Explain Mamba-2 SSM:" --max-tokens 64
 
 # Build the bilingual mdBook documentation locally
 ./scripts/build-docs.sh
