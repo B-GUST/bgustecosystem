@@ -1,6 +1,6 @@
 # B-GUST Ecosystem
 
-[![License](https://img.shields.io/badge/license-AGPL--3.0%20%7C%20Apache--2.0%20%7C%20Commercial-orange.svg)](./LICENSE) [![Hugging Face Model](https://img.shields.io/badge/%F0%9F%A4%97%20Try%20Model-BGUST%2Fqwen2.5--0.5b--hybrid12--iq4xs--bssm-yellow.svg)](https://huggingface.co/BGUST/qwen2.5-0.5b-hybrid12-iq4xs-bssm) [![Rust](https://img.shields.io/badge/rust-1.85%2B-orange.svg)](https://www.rust-lang.org) [![GitHub](https://img.shields.io/badge/github-B--GUST%2Fbgustecosystem-181717.svg)](https://github.com/B-GUST/bgustecosystem) [![Docs](https://img.shields.io/badge/docs-mdBook-blue.svg)](https://bgustops.com/docs)
+[![License](https://img.shields.io/badge/license-AGPL--3.0%20%7C%20Apache--2.0%20%7C%20Commercial-orange.svg)](./LICENSE) [![Hugging Face Space](https://img.shields.io/badge/%F0%9F%A4%97%20Live%20Playground-BGUST%2Fbgustssm--playground-orange.svg)](https://huggingface.co/spaces/BGUST/bgustssm-playground) [![Hugging Face Model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-BGUST%2Fqwen2.5--0.5b--hybrid12--iq4xs--bssm-yellow.svg)](https://huggingface.co/BGUST/qwen2.5-0.5b-hybrid12-iq4xs-bssm) [![Rust](https://img.shields.io/badge/rust-1.85%2B-orange.svg)](https://www.rust-lang.org) [![GitHub](https://img.shields.io/badge/github-B--GUST%2Fbgustecosystem-181717.svg)](https://github.com/B-GUST/bgustecosystem) [![Docs](https://img.shields.io/badge/docs-mdBook-blue.svg)](https://bgustops.com/docs)
 
 **Local-First, Zero-Python AI Engineering Ecosystem built in 100% Rust, C11 AVX-512, and CUDA.**
 
@@ -10,7 +10,7 @@ B-GUST Ecosystem is a modular suite of open-source Rust crates for distilling Tr
 
 ## Verified Benchmarks & Charts (RTX 4050 6 GiB + Ryzen 5 8645HS AVX-512)
 
-> **Try the Distilled Model on Hugging Face:** Download [`BGUST/qwen2.5-0.5b-hybrid12-iq4xs-bssm`](https://huggingface.co/BGUST/qwen2.5-0.5b-hybrid12-iq4xs-bssm) (`290.9 MiB`, `IQ4_XS` + `imatrix`, Apache-2.0) and run it locally with `cargo install bgustssm`.
+> **Try on Hugging Face:** Explore the interactive [**`BGUST/bgustssm-playground` Space**](https://huggingface.co/spaces/BGUST/bgustssm-playground) or download [`BGUST/qwen2.5-0.5b-hybrid12-iq4xs-bssm`](https://huggingface.co/BGUST/qwen2.5-0.5b-hybrid12-iq4xs-bssm) (`290.9 MiB`, `IQ4_XS` + `imatrix`, Apache-2.0) and run it locally with `cargo install bgustssm`.
 
 ![bgustssm Inference Benchmarks — Execution Time, Throughput & Heterogeneous Split](https://huggingface.co/BGUST/qwen2.5-0.5b-hybrid12-iq4xs-bssm/resolve/main/assets/benchmark_execution.png)
 
